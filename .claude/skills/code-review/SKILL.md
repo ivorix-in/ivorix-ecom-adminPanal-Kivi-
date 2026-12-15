@@ -1,0 +1,38 @@
+---
+name: code-review
+description: Review checklist for diffs and pull requests in this repo — architecture boundaries, clean architecture layers, FSD rules, Next.js caching, money handling, security, tests. Use whenever asked to review code, check a PR, look over changes, or before saying a non-trivial task is done.
+---
+
+# Code review checklist
+
+Report findings grouped as **Must fix**, **Should fix**, **Nice to have**, each with file:line and a concrete suggestion. Don't nitpick formatting that Prettier handles.
+
+## Architecture
+- [ ] API: no Express/Mongoose in `domain/`/`application/`; cross-module imports only via `index.ts`
+- [ ] Logic lives in domain/use cases, not controllers, hooks, or components
+- [ ] Admin: FSD import direction respected; no same-layer cross-slice imports
+- [ ] Web: route files thin; `server-only` on server queries; correct rendering strategy and fetch tags
+
+## Correctness
+- [ ] Money as integer minor units via shared helpers
+- [ ] Price/stock read from variants; cart/order totals computed server-side
+- [ ] Multi-document writes in transactions; events after commit; handlers idempotent
+- [ ] Status changes go through use cases (no raw `status` updates)
+
+## Contracts
+- [ ] Backend: shapes in Zod + registered in OpenAPI; spec regenerated and committed
+- [ ] Frontends: types come from the generated `schema.d.ts`; no hand-written duplicates of API types
+
+## Security
+- [ ] Auth + permission checks on every admin route
+- [ ] No secrets/tokens in logs, client bundles, or localStorage
+- [ ] Input size limits, rate limits on auth/checkout, webhook signatures verified
+
+## Performance
+- [ ] Indexes for new queries (+ migration)
+- [ ] No N+1 queries; pagination on lists
+- [ ] Storefront: minimal client JS, images optimized
+
+## Tests & docs
+- [ ] Tests at required levels, meaningful names, deterministic
+- [ ] `docs/DOMAIN.md` / ADRs updated if rules or decisions changed
