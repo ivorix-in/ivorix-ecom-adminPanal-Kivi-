@@ -1,6 +1,6 @@
 import { LogOut } from 'lucide-react';
 import { Button } from '@/shared/ui';
-import { useLogout } from '../api/useLogout';
+import { useLogout } from '../hooks/useLogout';
 
 export function LogoutButton() {
   const logout = useLogout();

@@ -8,7 +8,7 @@ The platform is 3 separate repos. This app only talks to **ivorix-ecom-backend**
 
 ```bash
 pnpm install
-pnpm gen:api        # regenerate src/shared/api/schema.d.ts from the backend spec
+pnpm gen:api        # regenerate src/shared/api/schema.d.ts and generated/endpoints.ts from the backend spec
 pnpm dev            # :5173
 pnpm lint           # ESLint + Steiger (FSD rules)
 pnpm typecheck && pnpm test   # must pass before you say "done"
@@ -18,7 +18,7 @@ pnpm typecheck && pnpm test   # must pass before you say "done"
 
 ## Non-negotiable rules
 
-1. **API types are generated, never hand-written.** After a backend contract change: `pnpm gen:api`, then fix type errors.
+1. **API types and endpoint functions are generated, never hand-written.** After a backend contract change: `pnpm gen:api`, then fix type errors.
 2. **All server state through TanStack Query.** No `useEffect` + fetch, no server data in Zustand/Context.
 3. **FSD import direction:** `app → pages → widgets → features → entities → shared`. No same-layer cross-slice imports.
 4. **Money from the API is integer minor units.** Show rupees, submit minor units (`shared/lib/money`).
@@ -33,12 +33,15 @@ pnpm typecheck && pnpm test   # must pass before you say "done"
 | `app/` | providers, router, global styles | `providers/query.tsx`, `router.tsx` |
 | `pages/` | route screens composing widgets | `pages/product-edit` |
 | `widgets/` | big self-contained UI blocks | `widgets/product-variants-table` |
-| `features/` | one user action with UI + mutation | `features/bulk-set-price`, `features/generate-variants` |
-| `entities/` | business entity: api queries, types, small UI | `entities/product`, `entities/attribute`, `entities/category` |
+| `features/` | one user action with UI + mutation hook | `features/bulk-set-price`, `features/generate-variants` |
+| `entities/` | business entity: query hooks, types, small UI | `entities/product`, `entities/attribute`, `entities/category` |
 | `shared/` | ui kit, api client, lib, config — no business words | `shared/ui/button`, `shared/api/client.ts` |
 
 - Each slice has a public `index.ts`; import `@/entities/product`, never deep paths.
-- Segments inside a slice: `ui/`, `api/`, `model/`, `lib/`, `config/`.
+- Segments inside a slice: `components/` (UI), `hooks/` (custom hooks: TanStack Query queries and mutations), `model/` (types, schemas, stores), `lib/`, `config/`.
+- Add an `api/` segment to a slice **only when it needs real API logic** (mapping, combining several calls). Otherwise hooks call the generated functions directly.
+
+Data flow: `OpenAPI spec → pnpm gen:api → shared/api/generated/endpoints.ts → slice hooks/ → components and pages`.
 
 ## API client
 
@@ -46,9 +49,11 @@ pnpm typecheck && pnpm test   # must pass before you say "done"
 // shared/api/client.ts
 import createClient from 'openapi-fetch';
 import type { paths } from './schema';
-export const api = createClient<paths>({ baseUrl: import.meta.env.VITE_API_URL, credentials: 'include' });
-// middleware: attach access token, on 401 → refresh once → retry, map error body to ApiError
+export const api = createClient<paths>({ baseUrl: env.apiUrl, credentials: 'include' });
+// middleware: attach access token, on 401 → refresh once → retry; unwrap() maps error bodies to ApiError
 ```
+
+`pnpm gen:api` also writes `shared/api/generated/endpoints.ts`: one plain typed function per operation (`getStoreHealth()`, `postAdminAuthLogin(body)`), named from the operationId or from method + path. Import them from `@/shared/api` inside hooks; never edit the file by hand.
 
 Types: `type ProductDto = components['schemas']['ProductDto']` (alias in the entity's `model/types.ts`).
 
@@ -62,7 +67,7 @@ export const productKeys = {
 };
 ```
 
-- Queries in `entities/<x>/api`, mutations in `features/<action>/api`.
+- Queries in `entities/<x>/hooks`, mutations in `features/<action>/hooks`; they call the generated functions.
 - After a mutation, invalidate the narrowest key; `setQueryData` when the API returns the updated entity.
 - Defaults: `staleTime` 30 s; lists use `placeholderData: keepPreviousData`.
 
@@ -88,6 +93,6 @@ export const productKeys = {
 
 ## Don't
 
-- Don't call `fetch` or the client from components — go through entity/feature `api`.
+- Don't call `fetch` or the client from components, and don't write URL strings — components use hooks, hooks call the generated functions from `@/shared/api`.
 - Don't add a second UI library.
 - Don't compute charged prices or totals — display what the API returns.

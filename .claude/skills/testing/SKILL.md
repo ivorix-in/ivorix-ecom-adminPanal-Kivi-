@@ -41,7 +41,7 @@ Always cover: happy path, validation error (400), unauthenticated (401), missing
 ## Admin / web components
 
 - Testing Library: query by role/label, not test ids.
-- MSW handlers in `src/shared/api/mocks` (admin) / `src/test/mocks` (web).
+- MSW handlers: admin uses `src/shared/test` (`server`, `renderWithProviders`; add handlers per test with `server.use(...)`); web uses `src/test/mocks`.
 - Test behaviour: "shows error when price > MRP", "calls API with minor units".
 
 ## E2E (Playwright)

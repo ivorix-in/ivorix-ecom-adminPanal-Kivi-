@@ -24,10 +24,9 @@ Write the plan as a short tree before coding.
 
 ```
 entities/variant/
-├── api/variant.api.ts      # fetchers using the typed openapi-fetch client (api.GET('/admin/products/{id}/variants'))
-├── api/variant.queries.ts  # variantKeys factory + useVariantsQuery
-├── model/types.ts          # aliases from shared/api/schema (components['schemas']['VariantDto']), UI-only types
-├── ui/VariantLabel.tsx
+├── hooks/variant.queries.ts  # variantKeys factory + useVariantsQuery (calls getAdminProductsByIdVariants from @/shared/api)
+├── model/types.ts            # aliases from shared/api/schema (components['schemas']['VariantDto']), UI-only types
+├── components/VariantLabel.tsx
 └── index.ts                # public API
 ```
 
@@ -35,9 +34,9 @@ entities/variant/
 
 ```
 features/bulk-set-price/
-├── api/useBulkSetPrice.ts  # useMutation → onSuccess: invalidate variantKeys.byProduct(id)
+├── hooks/useBulkSetPrice.ts  # useMutation → onSuccess: invalidate variantKeys.byProduct(id)
 ├── model/schema.ts         # form schema (extends shared input schema if needed)
-├── ui/BulkSetPriceDialog.tsx
+├── components/BulkSetPriceDialog.tsx
 └── index.ts
 ```
 
@@ -47,7 +46,8 @@ Mutation template:
 export function useBulkSetPrice(productId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: BulkSetVariantPriceInput) => variantApi.bulkSetPrice(productId, input),
+    mutationFn: (input: BulkSetVariantPriceInput) =>
+      postAdminProductsByIdVariantsBulkPrice({ path: { id: productId } }, input), // generated, from @/shared/api
     onSuccess: (updated) => {
       qc.setQueryData(variantKeys.byProduct(productId), (old?: VariantDto[]) => mergeById(old, updated));
       qc.invalidateQueries({ queryKey: productKeys.detail(productId) });
@@ -82,5 +82,6 @@ Add to `app/router.tsx` with lazy import and `<RequirePermission>` guard.
 ## Common mistakes
 
 - Importing a feature from another feature → move shared part down to entities/shared.
-- Fetching in components with `useEffect` → use the entity query hook.
+- Fetching in components with `useEffect`, or calling `api.GET(...)` / writing URL strings in a component → use the slice hook, which calls the generated function from `@/shared/api`.
+- Hand-writing a fetcher that only forwards to a generated function → don't; add an `api/` segment only when there is real logic (mapping, combining calls).
 - Invalidating `['products']` for everything → use the narrow key from the factory.

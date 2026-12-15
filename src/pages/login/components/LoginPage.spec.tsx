@@ -21,9 +21,9 @@ function renderLogin() {
 
 async function fillAndSubmit(email: string, password: string) {
   const user = userEvent.setup();
-  await user.type(screen.getByPlaceholderText('Email'), email);
-  await user.type(screen.getByPlaceholderText('Password'), password);
-  await user.click(screen.getByRole('button', { name: 'Sign In' }));
+  await user.type(screen.getByLabelText('Email Address'), email);
+  await user.type(screen.getByLabelText('Password'), password);
+  await user.click(screen.getByRole('button', { name: 'Sign in' }));
 }
 
 describe('LoginPage', () => {
@@ -93,7 +93,7 @@ describe('LoginPage', () => {
 
   it('validates the form before calling the API', async () => {
     renderLogin();
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Sign In' }));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Sign in' }));
 
     expect(await screen.findByText('Enter your email')).toBeInTheDocument();
     expect(screen.getByText('Enter your password')).toBeInTheDocument();
@@ -101,7 +101,7 @@ describe('LoginPage', () => {
 
   it('toggles password visibility', async () => {
     renderLogin();
-    const password = screen.getByPlaceholderText('Password');
+    const password = screen.getByLabelText('Password');
     expect(password).toHaveAttribute('type', 'password');
 
     await userEvent.setup().click(screen.getByRole('button', { name: 'Show password' }));

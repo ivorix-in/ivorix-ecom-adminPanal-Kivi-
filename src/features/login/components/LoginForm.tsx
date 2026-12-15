@@ -4,15 +4,18 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ApiError } from '@/shared/api';
 import { Button, Input, Label } from '@/shared/ui';
-import { useLogin } from '../api/useLogin';
+import { useLogin } from '../hooks/useLogin';
 import { LoginFormSchema, type LoginInput } from '../model/schema';
+import { SocialSignIn } from './SocialSignIn';
 
+const labelClass = 'text-base font-normal text-slate-500';
 const fieldClass =
-  'h-14 rounded-xl border-0 bg-white px-5 text-base shadow-[0_1px_2px_rgba(60,40,60,0.04)] placeholder:text-slate-400 focus-visible:ring-[#9a6b78]/40 aria-invalid:ring-2 aria-invalid:ring-destructive/30';
+  'h-13 rounded-xl border-slate-300 bg-white px-5 text-base text-slate-900 shadow-none placeholder:text-slate-500 focus-visible:border-[#6a3cf0] focus-visible:ring-[#6a3cf0]/25 aria-invalid:border-destructive [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_white] [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a]';
 
 function messageFor(error: ApiError): string {
-  if (error.code === 'RATE_LIMITED')
+  if (error.code === 'RATE_LIMITED') {
     return 'Too many attempts. Please wait a few minutes and try again.';
+  }
   if (error.code === 'NETWORK') return error.message;
   if (error.code === 'UNAUTHENTICATED') return 'Invalid email or password.';
   return 'Something went wrong. Please try again.';
@@ -54,30 +57,30 @@ export function LoginForm() {
         : null;
 
   return (
-    <form onSubmit={(event) => void onSubmit(event)} noValidate className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="email" className="sr-only">
-          Email
+    <form onSubmit={(event) => void onSubmit(event)} noValidate className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="email" className={labelClass}>
+          Email Address
         </Label>
         <Input
           id="email"
           type="email"
           autoComplete="username"
-          placeholder="Email"
+          placeholder="Enter your email address"
           aria-invalid={errors.email ? true : undefined}
           aria-describedby={errors.email ? 'email-error' : undefined}
           className={fieldClass}
           {...register('email')}
         />
         {errors.email && (
-          <p id="email-error" className="px-1 text-sm text-destructive">
+          <p id="email-error" className="text-sm text-destructive">
             {errors.email.message}
           </p>
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="password" className="sr-only">
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="password" className={labelClass}>
           Password
         </Label>
         <div className="relative">
@@ -85,10 +88,10 @@ export function LoginForm() {
             id="password"
             type={showPassword ? 'text' : 'password'}
             autoComplete="current-password"
-            placeholder="Password"
+            placeholder="Enter your password"
             aria-invalid={errors.password ? true : undefined}
             aria-describedby={errors.password ? 'password-error' : undefined}
-            className={`${fieldClass} pr-14`}
+            className={`${fieldClass} pr-12`}
             {...register('password')}
           />
           <button
@@ -97,31 +100,20 @@ export function LoginForm() {
               setShowPassword((shown) => !shown);
             }}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute inset-y-0 right-3 my-auto grid size-9 place-items-center rounded-lg text-slate-500 hover:text-slate-800 focus-visible:ring-[3px] focus-visible:ring-[#9a6b78]/40 focus-visible:outline-none"
+            className="absolute inset-y-0 right-3 my-auto grid size-10 place-items-center rounded-md text-slate-500 hover:text-slate-800 focus-visible:ring-[3px] focus-visible:ring-[#6a3cf0]/30 focus-visible:outline-none"
           >
-            {showPassword ? <Eye className="size-5" /> : <EyeOff className="size-5" />}
+            {showPassword ? <Eye className="size-6" /> : <EyeOff className="size-6" />}
           </button>
         </div>
         {errors.password && (
-          <p id="password-error" className="px-1 text-sm text-destructive">
+          <p id="password-error" className="text-sm text-destructive">
             {errors.password.message}
           </p>
         )}
       </div>
 
-      <div className="-mt-1 text-right">
-        <button
-          type="button"
-          disabled
-          title="Ask an owner to reset your password"
-          className="cursor-not-allowed text-xs text-slate-400"
-        >
-          Recovery Password
-        </button>
-      </div>
-
       {formError && (
-        <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {formError}
         </p>
       )}
@@ -129,11 +121,17 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={login.isPending}
-        className="mt-2 h-14 rounded-xl bg-[#9a6b78] text-base font-medium text-white shadow-[0_12px_24px_-8px_rgba(154,107,120,0.55)] hover:bg-[#8a5d6a]"
+        className="mt-1 h-13 rounded-full bg-[#6a3cf0] text-lg font-medium text-white shadow-none hover:bg-[#5a2fe0]"
       >
         {login.isPending ? <LoaderCircle className="animate-spin" aria-hidden /> : null}
-        {login.isPending ? 'Signing in…' : 'Sign In'}
+        {login.isPending ? 'Signing in…' : 'Sign in'}
       </Button>
+
+      <SocialSignIn />
+
+      <p className="text-center text-[15px] text-slate-500">
+        Forgot your password? Ask an owner to reset it.
+      </p>
     </form>
   );
 }

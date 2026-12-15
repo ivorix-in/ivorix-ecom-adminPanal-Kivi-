@@ -10,7 +10,7 @@ Report findings grouped as **Must fix**, **Should fix**, **Nice to have**, each 
 ## Architecture
 - [ ] API: no Express/Mongoose in `domain/`/`application/`; cross-module imports only via `index.ts`
 - [ ] Logic lives in domain/use cases, not controllers, hooks, or components
-- [ ] Admin: FSD import direction respected; no same-layer cross-slice imports
+- [ ] Admin: FSD import direction respected; no same-layer cross-slice imports; slice segments are `components/`, `hooks/`, `model/` (an `api/` segment only with real logic)
 - [ ] Web: route files thin; `server-only` on server queries; correct rendering strategy and fetch tags
 
 ## Correctness
@@ -21,7 +21,7 @@ Report findings grouped as **Must fix**, **Should fix**, **Nice to have**, each 
 
 ## Contracts
 - [ ] Backend: shapes in Zod + registered in OpenAPI; spec regenerated and committed
-- [ ] Frontends: types come from the generated `schema.d.ts`; no hand-written duplicates of API types
+- [ ] Frontends: types come from the generated `schema.d.ts`; calls go through the generated `endpoints.ts` functions, from hooks; no hand-written duplicates of API types or URL strings in components
 
 ## Security
 - [ ] Auth + permission checks on every admin route

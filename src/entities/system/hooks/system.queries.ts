@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchHealth } from './system.api';
+import { getStoreHealth } from '@/shared/api';
 
 export const systemKeys = {
   all: ['system'] as const,
@@ -7,5 +7,5 @@ export const systemKeys = {
 };
 
 export function useHealthQuery() {
-  return useQuery({ queryKey: systemKeys.health(), queryFn: fetchHealth });
+  return useQuery({ queryKey: systemKeys.health(), queryFn: getStoreHealth });
 }

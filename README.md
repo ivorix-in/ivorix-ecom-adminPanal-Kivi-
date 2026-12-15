@@ -10,7 +10,7 @@ Needs Node 22+ and pnpm. The backend (`ivorix-ecom-backend`) must be running on 
 
 ```bash
 pnpm install
-cp .env.example .env     # then adjust if your backend is elsewhere
+cp .env.example .env     # optional: only needed if your backend is not on localhost:4000
 pnpm gen:api             # generate src/shared/api/schema.d.ts from the backend spec
 pnpm dev                 # http://localhost:5173
 ```
@@ -28,7 +28,7 @@ To sign in you need an admin account. Create the first one in the backend repo w
 | `pnpm typecheck` | TypeScript strict check |
 | `pnpm test` | Vitest + Testing Library + MSW (API mocked, no backend needed) |
 | `pnpm format` | Prettier (code only; docs are not reformatted) |
-| `pnpm gen:api` | Regenerate API types from the backend OpenAPI spec |
+| `pnpm gen:api` | Regenerate API types and one typed function per endpoint (`src/shared/api/generated/endpoints.ts`) from the backend OpenAPI spec |
 
 Run `pnpm lint && pnpm typecheck && pnpm test` before opening a PR.
 
@@ -38,13 +38,24 @@ Read at build time by Vite (see [.env.example](.env.example)).
 
 | Variable | Default | Notes |
 |---|---|---|
-| `VITE_API_URL` | none (required) | Backend base URL including `/api/v1`, no trailing slash |
+| `VITE_API_URL` | `http://localhost:4000/api/v1` | Backend base URL including `/api/v1`, no trailing slash |
 | `VITE_OPENAPI_URL` | `http://localhost:4000/api/v1/openapi.json` | Used only by `pnpm gen:api`; may also be a path to a local `openapi.json` |
 
 ## How sign-in works
 
 - `/login` posts email and password to `POST /admin/auth/login`. The access token is kept **in memory only**; the refresh token is an httpOnly cookie set by the backend.
 - On page load the app calls `POST /admin/auth/refresh` once to restore the session. When an API call returns 401, the client refreshes the token once and retries; if that fails the user is sent back to `/login`.
+
+## How a screen talks to the API
+
+```
+OpenAPI spec --pnpm gen:api--> shared/api/generated/endpoints.ts   (plain typed function per endpoint, never edited by hand)
+                                        |
+slice hooks/      custom hooks (TanStack Query) that call the generated functions
+slice components/ and pages call the hooks
+```
+
+After the backend contract changes, run `pnpm gen:api` and commit the regenerated files.
 
 ## Layout
 
@@ -55,5 +66,7 @@ src/
 ├── widgets/    app-shell (sidebar + header)
 ├── features/   login, logout
 ├── entities/   session, system
-└── shared/     api (typed client, errors, token), config, lib, test helpers, ui (shadcn)
+└── shared/     api (typed client, errors, token, generated/endpoints.ts), config, lib, test helpers, ui (shadcn)
+
+Each slice (entities, features, widgets, pages) groups its files into `hooks/`, `components/` and `model/`. Add an `api/` folder to a slice only when it needs real API logic (mapping, combining calls).
 ```

@@ -9,13 +9,11 @@ export default defineConfig([
     rules: { 'fsd/insignificant-slice': 'off' },
   },
   {
-    // CLAUDE.md names the app segment `providers/`.
-    files: ['./src/app/**'],
-    rules: { 'fsd/segments-by-purpose': 'off' },
-  },
-  {
-    // shadcn/ui components are generated into shared/ui as flat files.
-    files: ['./src/shared/ui/**'],
-    rules: { 'fsd/segments-by-purpose': 'off' },
+    // Project naming: slice segments are `components/`, `hooks/` and `model/` (plus `app/providers`),
+    // which Steiger's purpose-based segment naming rules would otherwise reject.
+    rules: {
+      'fsd/segments-by-purpose': 'off',
+      'fsd/no-segmentless-slices': 'off',
+    },
   },
 ]);
