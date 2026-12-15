@@ -15,7 +15,7 @@ export default tseslint.config(
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
-        projectService: { allowDefaultProject: ['*.js'] },
+        projectService: { allowDefaultProject: ['*.js', 'scripts/*.mjs'] },
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -40,16 +40,16 @@ export default tseslint.config(
   },
   {
     // shadcn/ui files export a component and its cva variants together.
-    files: ['src/shared/ui/**/*.tsx'],
+    files: ['src/shared/ui/**/*.tsx', 'src/shared/test/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
-    files: ['*.config.{js,ts}', 'vite.config.ts', 'steiger.config.ts'],
+    files: ['*.config.{js,ts}', 'vite.config.ts', 'steiger.config.ts', 'scripts/*.mjs'],
     languageOptions: { globals: globals.node },
   },
   {
     // Tool config files are not part of the app TypeScript project.
-    files: ['eslint.config.js', 'steiger.config.ts'],
+    files: ['eslint.config.js', 'steiger.config.ts', 'scripts/*.mjs'],
     ...tseslint.configs.disableTypeChecked,
   },
   prettier,

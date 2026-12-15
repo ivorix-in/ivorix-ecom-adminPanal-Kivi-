@@ -13,5 +13,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*.spec.{ts,tsx}'],
+    setupFiles: ['./src/shared/test/setup.ts'],
+    env: { VITE_API_URL: 'http://api.test/api/v1', VITE_OPENAPI_URL: '' },
   },
 });

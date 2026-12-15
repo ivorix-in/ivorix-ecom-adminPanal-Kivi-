@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22"
   },
@@ -15,7 +16,7 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "gen:api": "echo \"gen:api is added in Step 2\""
+    "gen:api": "node --env-file-if-exists=.env scripts/gen-api.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "5.3.1",
