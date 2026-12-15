@@ -1,0 +1,8 @@
+# Docs and prompts are written by hand; do not reformat them.
+*.md
+.claude
+docs
+prompts
+pnpm-lock.yaml
+dist
+src/shared/api/schema.d.ts
