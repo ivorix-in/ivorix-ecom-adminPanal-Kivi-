@@ -2,9 +2,10 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { cn } from '@/shared/lib';
+import { Spinner } from './spinner';
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -17,6 +18,10 @@ const buttonVariants = cva(
         brand:
           'rounded-full bg-linear-to-b from-[#5654d8] to-[#4341c4] font-semibold text-white shadow-sm hover:brightness-110',
         surface: 'rounded-full border border-input bg-card font-semibold shadow-xs hover:bg-muted',
+        soft: 'rounded-full bg-accent font-semibold text-accent-foreground hover:brightness-95',
+        plain: 'rounded-full font-semibold text-accent-foreground hover:bg-accent',
+        danger:
+          'rounded-full bg-linear-to-b from-[#cf4b4b] to-[#b23333] font-semibold text-white shadow-sm hover:brightness-110',
       },
       size: {
         default: 'h-9 px-4 py-2',
@@ -24,6 +29,9 @@ const buttonVariants = cva(
         lg: 'h-10 rounded-md px-6',
         icon: 'size-9',
         pill: 'h-11 rounded-full px-4',
+        'pill-sm': 'h-9 rounded-full px-3.5',
+        'pill-lg': 'h-[52px] rounded-full px-6 text-base',
+        round: 'size-11 rounded-full',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },
@@ -31,11 +39,37 @@ const buttonVariants = cva(
 );
 
 type ButtonProps = React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean };
+  VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean };
 
-function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
-  const Comp = asChild ? Slot : 'button';
-  return <Comp className={cn(buttonVariants({ variant, size, className }))} {...props} />;
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  loading = false,
+  disabled,
+  children,
+  ...props
+}: ButtonProps) {
+  const classes = cn(buttonVariants({ variant, size, className }));
+  if (asChild) {
+    return (
+      <Slot className={classes} {...props}>
+        {children}
+      </Slot>
+    );
+  }
+  return (
+    <button
+      className={classes}
+      disabled={disabled === true || loading}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {loading && <Spinner />}
+      {children}
+    </button>
+  );
 }
 
 export { Button, buttonVariants };

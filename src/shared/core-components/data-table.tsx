@@ -9,6 +9,9 @@ export interface Column<Row> {
   /** The cell that names the row; rendered as a row header. */
   rowHeader?: boolean;
   className?: string;
+  /** Replaces the header text, e.g. with a sort button; `header` stays the column's key. */
+  headerContent?: ReactNode;
+  ariaSort?: 'ascending' | 'descending' | 'none';
 }
 
 /** The one table used across screens: pass the columns and the rows. */
@@ -31,8 +34,13 @@ export function DataTable<Row>({
         <thead>
           <tr>
             {columns.map((column) => (
-              <th key={column.header} scope="col" className={cn(column.numeric && 'numeric')}>
-                {column.header}
+              <th
+                key={column.header}
+                scope="col"
+                aria-sort={column.ariaSort}
+                className={cn(column.numeric && 'numeric')}
+              >
+                {column.headerContent ?? column.header}
               </th>
             ))}
           </tr>

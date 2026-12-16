@@ -5,15 +5,36 @@ import { useSidebar } from '../hooks/useSidebar';
 import { AccountMenu } from './AccountMenu';
 import { NavItem, type Item } from './NavItem';
 
-const items: Item[] = [
-  { label: 'Dashboard', icon: 'home', to: '/' },
-  { label: 'Orders', icon: 'bag', badge: ordersToPack },
-  { label: 'Products', icon: 'box', to: '/products' },
-  { label: 'Categories', icon: 'grid', to: '/categories' },
-  { label: 'Customers', icon: 'user' },
-  { label: 'Offers', icon: 'tag' },
-  { label: 'Reports', icon: 'report' },
-  { label: 'Settings', icon: 'settings' },
+const sections: { title: string; items: Item[] }[] = [
+  {
+    title: 'Overview',
+    items: [
+      { label: 'Dashboard', icon: 'home', to: '/' },
+      { label: 'Orders', icon: 'bag', badge: ordersToPack },
+    ],
+  },
+  {
+    title: 'Catalog',
+    items: [
+      { label: 'Products', icon: 'box', to: '/products' },
+      { label: 'Categories', icon: 'grid', to: '/categories' },
+    ],
+  },
+  {
+    title: 'Marketing',
+    items: [
+      { label: 'Customers', icon: 'user' },
+      { label: 'Offers', icon: 'tag' },
+    ],
+  },
+  {
+    title: 'System',
+    items: [
+      { label: 'Reports', icon: 'report' },
+      { label: 'Settings', icon: 'settings' },
+      { label: 'UI Kit', icon: 'layers', to: '/ui-kit' },
+    ],
+  },
 ];
 
 export function SideNav() {
@@ -59,11 +80,32 @@ export function SideNav() {
       <div
         className={cn(
           'flex flex-wrap justify-center gap-2.5 md:min-h-0 md:flex-1 md:flex-col md:flex-nowrap md:items-center md:justify-start md:overflow-y-auto md:[scrollbar-width:none]',
-          wide && 'md:items-stretch md:gap-1 md:px-2',
+          wide && 'md:mt-5 md:items-stretch md:gap-4 md:px-2',
         )}
       >
-        {items.map((item) => (
-          <NavItem key={item.label} item={item} wide={wide} />
+        {sections.map(({ title, items }) => (
+          // `contents` on mobile keeps all links in one wrapping row.
+          <div
+            key={title}
+            role="group"
+            aria-label={title}
+            className={cn(
+              'contents md:flex md:flex-col md:items-center md:gap-2.5',
+              wide && 'md:items-stretch md:gap-1',
+            )}
+          >
+            {wide && (
+              <span
+                aria-hidden="true"
+                className="hidden px-3 text-[11px] font-semibold tracking-wider text-foreground uppercase md:block"
+              >
+                {title}
+              </span>
+            )}
+            {items.map((item) => (
+              <NavItem key={item.label} item={item} wide={wide} />
+            ))}
+          </div>
         ))}
       </div>
 
