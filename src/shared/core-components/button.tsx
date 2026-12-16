@@ -14,12 +14,16 @@ const buttonVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
+        brand:
+          'rounded-full bg-linear-to-b from-[#5654d8] to-[#4341c4] font-semibold text-white shadow-sm hover:brightness-110',
+        surface: 'rounded-full border border-input bg-card font-semibold shadow-xs hover:bg-muted',
       },
       size: {
         default: 'h-9 px-4 py-2',
         sm: 'h-8 gap-1.5 rounded-md px-3',
         lg: 'h-10 rounded-md px-6',
         icon: 'size-9',
+        pill: 'h-11 rounded-full px-4',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },

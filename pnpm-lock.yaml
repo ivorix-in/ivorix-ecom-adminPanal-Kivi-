@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/instrument-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/poppins':
         specifier: 5.3.1
         version: 5.3.1
@@ -451,6 +454,9 @@ packages:
 
   '@feature-sliced/steiger-plugin@0.8.2':
     resolution: {integrity: sha512-Gmc6b2GhjAT+Y+cQfHaCT+R1PnSuoOFcS6qsYtCnY8WjVH1FyT18FWJnhUjMyw4jN1Oqg0jSj5xeDDLs2InWoA==}
+
+  '@fontsource/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-7hsh0pFGn3jEAUkN5cxGUurdRQiUr/6RTdDbLMVpSk7Xj5gNnp2U81cwghtlzsb7cUJhZB5/ahVDzJhthaZcvg==}
 
   '@fontsource/poppins@5.3.1':
     resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
@@ -2498,6 +2504,8 @@ snapshots:
       web-tree-sitter: 0.26.13
     transitivePeerDependencies:
       - typescript
+
+  '@fontsource/instrument-sans@5.3.1': {}
 
   '@fontsource/poppins@5.3.1': {}
 

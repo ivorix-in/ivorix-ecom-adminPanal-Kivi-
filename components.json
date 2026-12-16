@@ -10,9 +10,9 @@
     "cssVariables": true
   },
   "aliases": {
-    "components": "@/shared/ui",
+    "components": "@/shared/core-components",
     "utils": "@/shared/lib/utils",
-    "ui": "@/shared/ui",
+    "ui": "@/shared/core-components",
     "lib": "@/shared/lib",
     "hooks": "@/shared/hooks"
   },

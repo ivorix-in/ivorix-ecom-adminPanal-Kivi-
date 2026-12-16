@@ -47,11 +47,137 @@
   --color-ring: var(--ring);
 }
 
+/* Colours that components or charts need beyond the basic tokens. */
+:root {
+  --panel-border: #eff0f6;
+  --field: #f1f2f8;
+  --segment: #eef0f5;
+  --track: #eff0f6;
+  --selected: #efeffd;
+  --icon-strong: #4d5368;
+  --danger-text: #a93232;
+  --warning-text: #7d5600;
+  --bar-violet-end: #a5a4f3;
+  --bar-green-end: #b5dfd3;
+  --bar-orange-end: #f7d9c8;
+  --bar-pink-end: #f0d0e3;
+  --bar-grey: #b3b9c7;
+  --bar-grey-end: #eceef2;
+  --bar-red-end: #f7dcdc;
+  --bar-amber-end: #f8e8c4;
+}
+
+/* Dark theme: the `dark` class sits on <html>, set by shared/lib/theme. */
+.dark {
+  color-scheme: dark;
+  --background: #0f111a;
+  --foreground: #e8e9f3;
+  --card: #171926;
+  --card-foreground: #e8e9f3;
+  --primary: #6a68e4;
+  --secondary: #232638;
+  --secondary-foreground: #e8e9f3;
+  --muted: #1f2233;
+  --muted-foreground: #9aa0b8;
+  --accent: #272852;
+  --accent-foreground: #b9b8ff;
+  --destructive: #ff8a8a;
+  --border: #272a3d;
+  --input: #343850;
+  --ring: #8785f2;
+  --panel-border: #24273a;
+  --field: #212436;
+  --segment: #212436;
+  --track: #2a2d41;
+  --selected: #232447;
+  --icon-strong: #c3c7d9;
+  --danger-text: #ff9b9b;
+  --warning-text: #f0c463;
+  --bar-violet-end: #3a3a86;
+  --bar-green-end: #235448;
+  --bar-orange-end: #6e3d22;
+  --bar-pink-end: #66325a;
+  --bar-grey: #6b7290;
+  --bar-grey-end: #33384a;
+  --bar-red-end: #6b2f35;
+  --bar-amber-end: #6b5220;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Signed-in screens follow the admin design; the login screen keeps the base theme. */
+.admin-theme {
+  --background: #fafbfe;
+  --foreground: #1b1d2a;
+  --primary: #4a48cc;
+  --muted: #f5f6fa;
+  --muted-foreground: #62687c;
+  --accent: #eeeefc;
+  --accent-foreground: #4a48cc;
+  --card: #ffffff;
+  --border: #eceef5;
+  --input: #e0e3ee;
+  --ring: #4a48cc;
+  color: var(--foreground);
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.dark .admin-theme {
+  --background: #0f111a;
+  --foreground: #e8e9f3;
+  --card: #171926;
+  --primary: #6a68e4;
+  --muted: #1f2233;
+  --muted-foreground: #9aa0b8;
+  --accent: #272852;
+  --accent-foreground: #b9b8ff;
+  --border: #272a3d;
+  --input: #343850;
+  --ring: #8785f2;
+}
+
+@layer components {
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .data-table :is(th, td) {
+    height: 66px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-weight: 400;
+  }
+  .data-table-dense :is(th, td) {
+    padding: 0 8px;
+  }
+  .data-table thead th {
+    height: 44px;
+    border-bottom: 0;
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+  .data-table thead th:first-child {
+    border-radius: 12px 0 0 12px;
+  }
+  .data-table thead th:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+  .data-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .data-table .numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 }

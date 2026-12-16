@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { useSession } from '@/entities/session';
-import { Skeleton } from '@/shared/ui';
+import { Skeleton } from '@/shared/core-components';
 
 /** Sends signed-out visitors to /login and remembers where they wanted to go. */
 export function RequireAuth() {

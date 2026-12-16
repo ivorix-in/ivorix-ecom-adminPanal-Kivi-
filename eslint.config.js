@@ -40,7 +40,7 @@ export default tseslint.config(
   },
   {
     // shadcn/ui files export a component and its cva variants together.
-    files: ['src/shared/ui/**/*.tsx', 'src/shared/test/**/*.tsx'],
+    files: ['src/shared/core-components/**/*.tsx', 'src/shared/test/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {

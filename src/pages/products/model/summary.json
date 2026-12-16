@@ -1,0 +1,53 @@
+{
+  "totalProducts": 64,
+  "categoryCount": 5,
+  "reorderSoon": 10,
+  "averageCoverDays": 26,
+  "inTargetPercent": 56,
+  "inTargetCount": 36,
+  "overstockValue": 24000000,
+  "overstockCount": 18,
+  "tabCounts": {
+    "All": 64,
+    "Reorder": 10,
+    "Healthy": 36,
+    "Overstock": 18
+  },
+  "coverBuckets": [
+    {
+      "label": "0 to 7 days",
+      "count": 4,
+      "tone": "red"
+    },
+    {
+      "label": "7 to 14",
+      "count": 6,
+      "tone": "amber"
+    },
+    {
+      "label": "14 to 21",
+      "count": 15,
+      "tone": "violet"
+    },
+    {
+      "label": "21 to 30",
+      "count": 21,
+      "tone": "violet"
+    },
+    {
+      "label": "30 to 45",
+      "count": 11,
+      "tone": "grey"
+    },
+    {
+      "label": "45 to 60",
+      "count": 5,
+      "tone": "grey"
+    },
+    {
+      "label": "60 days +",
+      "count": 2,
+      "tone": "grey"
+    }
+  ]
+}

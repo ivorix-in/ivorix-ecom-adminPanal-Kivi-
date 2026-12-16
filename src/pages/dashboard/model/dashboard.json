@@ -1,0 +1,107 @@
+{
+  "date": "Wednesday, 16 December",
+  "week": {
+    "revenue": 36800000,
+    "revenueChangePercent": 15,
+    "orders": 184,
+    "averageOrder": 200000,
+    "days": [
+      {
+        "label": "Thu 10",
+        "revenue": 4200000,
+        "previousRevenue": 3600000
+      },
+      {
+        "label": "Fri 11",
+        "revenue": 3800000,
+        "previousRevenue": 4000000
+      },
+      {
+        "label": "Sat 12",
+        "revenue": 5100000,
+        "previousRevenue": 4400000
+      },
+      {
+        "label": "Sun 13",
+        "revenue": 4700000,
+        "previousRevenue": 4080000
+      },
+      {
+        "label": "Mon 14",
+        "revenue": 6300000,
+        "previousRevenue": 5200000
+      },
+      {
+        "label": "Tue 15",
+        "revenue": 7200000,
+        "previousRevenue": 6000000
+      },
+      {
+        "label": "Today",
+        "revenue": 5500000,
+        "previousRevenue": 4720000
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "tone": "danger",
+      "title": "4 products run out this week",
+      "detail": "Canvas backpack has 5 days left"
+    },
+    {
+      "tone": "warning",
+      "title": "6 products to reorder soon",
+      "detail": "Between 7 and 14 days of stock"
+    },
+    {
+      "tone": "neutral",
+      "title": "18 products are overstocked",
+      "detail": "An offer would help clear them"
+    }
+  ],
+  "readyToReorder": 10,
+  "categorySales": [
+    {
+      "name": "Apparel",
+      "percent": 38,
+      "barPercent": 90,
+      "tone": "violet"
+    },
+    {
+      "name": "Footwear",
+      "percent": 24,
+      "barPercent": 57,
+      "tone": "green"
+    },
+    {
+      "name": "Bags",
+      "percent": 16,
+      "barPercent": 38,
+      "tone": "orange"
+    },
+    {
+      "name": "Accessories",
+      "percent": 13,
+      "barPercent": 31,
+      "tone": "pink"
+    },
+    {
+      "name": "Home",
+      "percent": 9,
+      "barPercent": 21,
+      "tone": "grey"
+    }
+  ],
+  "bestSeller": {
+    "name": "Everyday T-shirt",
+    "sold": 285,
+    "price": 59900,
+    "art": {
+      "body": "M36 14L20 22Q12 26 10 36L6 52L20 57L24 46L24 88Q50 92 76 88L76 46L80 57L94 52L90 36Q88 26 80 22L64 14Q50 26 36 14Z",
+      "trim": "M36 14Q50 32 64 14L60 12Q50 25 40 12Z",
+      "detail": "M25 84Q50 88 75 84M7 48L21 53M93 48L79 53M24 46Q26 38 24 32M76 46Q74 38 76 32",
+      "color": "#f0efec"
+    }
+  }
+}

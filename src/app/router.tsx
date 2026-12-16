@@ -1,27 +1,47 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { createBrowserRouter, type RouteObject } from 'react-router';
+import { ErrorPage } from '@/pages/error';
 import { RequireAuth } from './RequireAuth';
 
-/** Pages load on demand so the login screen stays small. */
-export const routes: RouteObject[] = [
+/** Screens inside the app shell. Their errors keep the sidebar and top bar on screen. */
+const screens: RouteObject[] = [
   {
-    path: '/login',
-    lazy: async () => ({ Component: (await import('@/pages/login')).LoginPage }),
+    index: true,
+    lazy: async () => ({ Component: (await import('@/pages/dashboard')).DashboardPage }),
   },
   {
-    Component: RequireAuth,
+    path: 'products',
+    lazy: async () => ({ Component: (await import('@/pages/products')).ProductsPage }),
+  },
+  {
+    path: 'categories',
+    lazy: async () => ({ Component: (await import('@/pages/categories')).CategoriesPage }),
+  },
+  {
+    path: '*',
+    lazy: async () => ({ Component: (await import('@/pages/not-found')).NotFoundPage }),
+  },
+];
+
+/** Pages load on demand so the login screen stays small; the error screen is bundled up front. */
+export const routes: RouteObject[] = [
+  {
+    errorElement: <ErrorPage fullScreen />,
     children: [
       {
-        lazy: async () => ({ Component: (await import('@/widgets/app-shell')).AppShell }),
+        path: '/login',
+        lazy: async () => ({ Component: (await import('@/pages/login')).LoginPage }),
+      },
+      {
+        Component: RequireAuth,
         children: [
           {
-            index: true,
-            lazy: async () => ({ Component: (await import('@/pages/dashboard')).DashboardPage }),
+            lazy: async () => ({ Component: (await import('@/widgets/app-shell')).AppShell }),
+            children: [{ errorElement: <ErrorPage />, children: screens }],
           },
         ],
       },
     ],
   },
-  { path: '*', element: <Navigate to="/" replace /> },
 ];
 
 export const router = createBrowserRouter(routes);

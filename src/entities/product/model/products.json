@@ -1,0 +1,282 @@
+[
+  {
+    "sku": "CB-045",
+    "name": "Canvas backpack",
+    "category": "Backpacks",
+    "marginPercent": 54,
+    "action": "Reorder 60",
+    "variants": [
+      {
+        "label": "Olive",
+        "onHand": 5,
+        "price": 219900,
+        "sold30Days": 42
+      },
+      {
+        "label": "Navy",
+        "onHand": 7,
+        "price": 219900,
+        "sold30Days": 30
+      }
+    ],
+    "art": {
+      "body": "M26 38Q26 14 50 14Q74 14 74 38V82Q74 90 66 90H34Q26 90 26 82ZM24 46Q16 50 16 60V76Q16 83 24 84ZM76 46Q84 50 84 60V76Q84 83 76 84Z",
+      "trim": "M32 56H68V78Q68 83 63 83H37Q32 83 32 78ZM40 14Q40 5 50 5Q60 5 60 14H56Q56 9 50 9Q44 9 44 14Z",
+      "detail": "M32 63H68M32 42Q50 30 68 42M50 63V70M36 20V50M64 20V50",
+      "color": "#7d845a"
+    }
+  },
+  {
+    "sku": "RB-331",
+    "name": "Ribbed beanie",
+    "category": "Caps",
+    "marginPercent": 62,
+    "action": "Reorder 40",
+    "variants": [
+      {
+        "label": "Rust",
+        "onHand": 4,
+        "price": 49900,
+        "sold30Days": 21
+      },
+      {
+        "label": "Black",
+        "onHand": 5,
+        "price": 49900,
+        "sold30Days": 24
+      }
+    ],
+    "art": {
+      "body": "M18 64Q18 22 50 22Q82 22 82 64ZM50 6a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z",
+      "trim": "M14 61H86Q89 61 89 65V79Q89 83 85 83H15Q11 83 11 79V65Q11 61 14 61Z",
+      "detail": "M33 61Q33 34 45 24M67 61Q67 34 55 24M50 61V24M22 64V80M31 64V80M40 64V80M50 64V80M60 64V80M69 64V80M78 64V80",
+      "color": "#b85f40"
+    }
+  },
+  {
+    "sku": "SM-520",
+    "name": "Stoneware mug",
+    "category": "Drinkware",
+    "marginPercent": 58,
+    "action": "Reorder 50",
+    "variants": [
+      {
+        "label": "Speckled",
+        "onHand": 11,
+        "price": 44900,
+        "sold30Days": 32
+      },
+      {
+        "label": "Charcoal",
+        "onHand": 7,
+        "price": 44900,
+        "sold30Days": 20
+      }
+    ],
+    "art": {
+      "body": "M20 26H68V74Q68 88 55 88H33Q20 88 20 74ZM68 36H75Q88 36 88 51Q88 70 68 72V64Q80 63 80 51Q80 44 74 44H68Z",
+      "trim": "M20 26a24 6.500 0 1 0 48 0a24 6.500 0 1 0-48 0Z",
+      "detail": "M20 66Q44 74 68 66M30 48h.1M40 56h.1M52 46h.1M58 58h.1M34 60h.1M46 40h.1",
+      "color": "#a9b0bb"
+    }
+  },
+  {
+    "sku": "LS-101",
+    "name": "Linen shirt",
+    "category": "Shirts",
+    "marginPercent": 56,
+    "action": "",
+    "variants": [
+      {
+        "label": "Blue, M",
+        "onHand": 62,
+        "price": 149900,
+        "sold30Days": 78
+      },
+      {
+        "label": "Blue, L",
+        "onHand": 58,
+        "price": 149900,
+        "sold30Days": 60
+      },
+      {
+        "label": "White, M",
+        "onHand": 40,
+        "price": 149900,
+        "sold30Days": 48
+      },
+      {
+        "label": "White, XL",
+        "onHand": 24,
+        "price": 169900,
+        "sold30Days": 24
+      }
+    ],
+    "art": {
+      "body": "M36 14L20 22Q12 26 10 36L6 56L20 60L24 44L24 88Q50 92 76 88L76 44L80 60L94 56L90 36Q88 26 80 22L64 14Q50 24 36 14Z",
+      "trim": "M36 14L46 31L50 24L54 31L64 14L60 10Q50 16 40 10Z",
+      "detail": "M50 26V90M24 44Q26 37 24 31M76 44Q74 37 76 31M58 42h11v10q-5.500 4-11 0zM53 38h.1M53 50h.1M53 62h.1M53 74h.1M8 50L21 54M92 50L79 54",
+      "color": "#9db0d3",
+      "image": "/products/LS-101.jpg"
+    }
+  },
+  {
+    "sku": "RS-210",
+    "name": "Running sneaker",
+    "category": "Sneakers",
+    "marginPercent": 47,
+    "action": "",
+    "variants": [
+      {
+        "label": "Grey, 7",
+        "onHand": 34,
+        "price": 329900,
+        "sold30Days": 48
+      },
+      {
+        "label": "Grey, 8",
+        "onHand": 41,
+        "price": 329900,
+        "sold30Days": 70
+      },
+      {
+        "label": "Black, 9",
+        "onHand": 37,
+        "price": 349900,
+        "sold30Days": 50
+      }
+    ],
+    "art": {
+      "body": "M10 38Q20 45 30 40L40 30Q46 26 50 32Q60 48 78 53Q92 57 92 70H8Q5 52 10 38Z",
+      "trim": "M6 69H93Q95 81 86 81H13Q5 81 6 69Z",
+      "detail": "M43 39L52 33M48 45L57 39M54 50L62 45M9 54Q28 58 42 69M66 50Q62 60 68 69",
+      "color": "#b7c0c6"
+    }
+  },
+  {
+    "sku": "MS-118",
+    "name": "Merino sweater",
+    "category": "Knitwear",
+    "marginPercent": 52,
+    "action": "",
+    "variants": [
+      {
+        "label": "Sand, M",
+        "onHand": 31,
+        "price": 289900,
+        "sold30Days": 45
+      },
+      {
+        "label": "Sand, L",
+        "onHand": 28,
+        "price": 289900,
+        "sold30Days": 36
+      },
+      {
+        "label": "Charcoal, L",
+        "onHand": 19,
+        "price": 289900,
+        "sold30Days": 23
+      }
+    ],
+    "art": {
+      "body": "M37 14L22 20Q14 24 12 36L5 80L18 83L25 48V87Q50 91 75 87V48L82 83L95 80L88 36Q86 24 78 20L63 14Q50 26 37 14Z",
+      "trim": "M37 14Q50 33 63 14L59 11Q50 24 41 11ZM25 80Q50 84 75 80V87Q50 91 25 87ZM6.200 73L19.500 76L18 83L5 80ZM93.800 73L80.500 76L82 83L95 80Z",
+      "detail": "M36 28V78M43 31V79M50 32V80M57 31V79M64 28V78M25 48Q27 40 25 33M75 48Q73 40 75 33",
+      "color": "#d6c0a0"
+    }
+  },
+  {
+    "sku": "TS-102",
+    "name": "Everyday T-shirt",
+    "category": "T-shirts",
+    "marginPercent": 49,
+    "action": "",
+    "variants": [
+      {
+        "label": "White, M",
+        "onHand": 88,
+        "price": 59900,
+        "sold30Days": 120
+      },
+      {
+        "label": "Black, M",
+        "onHand": 76,
+        "price": 59900,
+        "sold30Days": 95
+      },
+      {
+        "label": "Black, L",
+        "onHand": 64,
+        "price": 59900,
+        "sold30Days": 70
+      }
+    ],
+    "art": {
+      "body": "M36 14L20 22Q12 26 10 36L6 52L20 57L24 46L24 88Q50 92 76 88L76 46L80 57L94 52L90 36Q88 26 80 22L64 14Q50 26 36 14Z",
+      "trim": "M36 14Q50 32 64 14L60 12Q50 25 40 12Z",
+      "detail": "M25 84Q50 88 75 84M7 48L21 53M93 48L79 53M24 46Q26 38 24 32M76 46Q74 38 76 32",
+      "color": "#f0efec"
+    }
+  },
+  {
+    "sku": "FW-330",
+    "name": "Field watch",
+    "category": "Watches",
+    "marginPercent": 61,
+    "action": "Run 10% off",
+    "variants": [
+      {
+        "label": "Brown strap",
+        "onHand": 22,
+        "price": 449900,
+        "sold30Days": 19
+      },
+      {
+        "label": "Black strap",
+        "onHand": 26,
+        "price": 449900,
+        "sold30Days": 15
+      },
+      {
+        "label": "Steel strap",
+        "onHand": 12,
+        "price": 529900,
+        "sold30Days": 7
+      }
+    ],
+    "art": {
+      "body": "M38 3H62L65 32H35ZM35 68H65L62 97H38Z",
+      "trim": "M50 26a24 24 0 1 0 0 48a24 24 0 1 0 0-48ZM74 47h4v6h-4z",
+      "detail": "M50 33a17 17 0 1 0 0 34a17 17 0 1 0 0-34ZM50 39V50L58 55M50 12h.1M50 18h.1M50 82h.1M50 88h.1",
+      "color": "#95623f"
+    }
+  },
+  {
+    "sku": "CT-046",
+    "name": "Canvas tote",
+    "category": "Totes",
+    "marginPercent": 64,
+    "action": "Run 15% off",
+    "variants": [
+      {
+        "label": "Natural",
+        "onHand": 73,
+        "price": 79900,
+        "sold30Days": 38
+      },
+      {
+        "label": "Black",
+        "onHand": 45,
+        "price": 79900,
+        "sold30Days": 23
+      }
+    ],
+    "art": {
+      "body": "M20 36H80L85 88Q50 92 15 88Z",
+      "trim": "M34 48V24Q34 8 50 8Q66 8 66 24V48H61V24Q61 13 50 13Q39 13 39 24V48Z",
+      "detail": "M20 42H80M31 52h11M58 52h11M22 80Q50 84 78 80",
+      "color": "#e2cfa8"
+    }
+  }
+]

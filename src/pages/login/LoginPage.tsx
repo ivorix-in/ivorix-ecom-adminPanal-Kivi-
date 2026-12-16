@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from 'react-router';
 import { useSession } from '@/entities/session';
 import { LoginForm } from '@/features/login';
-import { BrandPanel } from './BrandPanel';
+import { BrandPanel } from './components/BrandPanel';
 
 function redirectTarget(state: unknown): string {
   if (
@@ -26,14 +26,16 @@ export function LoginPage() {
   }
 
   return (
-    <main className="grid h-dvh place-items-center overflow-hidden bg-white p-4 sm:p-8">
-      <div className="relative grid h-full max-h-[860px] w-full max-w-[1360px] overflow-hidden rounded-[44px] border-[6px] border-[#2b1f78] bg-white shadow-[0_40px_80px_-24px_rgba(30,20,90,0.5)] grid-rows-1 md:grid-cols-2">
+    <main className="grid h-dvh place-items-center overflow-hidden bg-white p-4 sm:p-8 dark:bg-[#0f111a]">
+      <div className="relative grid h-full max-h-[860px] w-full max-w-[1360px] overflow-hidden rounded-[44px] border-[6px] border-[#2b1f78] bg-white shadow-[0_40px_80px_-24px_rgba(30,20,90,0.5)] dark:bg-[#171926] grid-rows-1 md:grid-cols-2">
         <BrandPanel />
 
-        <section className="flex min-h-0 flex-col justify-center overflow-y-auto bg-white px-8 py-8 [scrollbar-width:none] sm:px-14 md:px-20 [&::-webkit-scrollbar]:hidden">
+        <section className="flex min-h-0 flex-col justify-center overflow-y-auto bg-white dark:bg-[#171926] px-8 py-8 [scrollbar-width:none] sm:px-14 md:px-20 [&::-webkit-scrollbar]:hidden">
           <div className="mx-auto flex w-full max-w-[480px] flex-col items-center">
-            <h1 className="mb-2 text-center text-4xl font-semibold text-slate-950">Welcome back</h1>
-            <p className="mb-7 text-center text-base text-slate-500">
+            <h1 className="mb-2 text-center text-4xl font-semibold text-slate-950 dark:text-slate-50">
+              Welcome back
+            </h1>
+            <p className="mb-7 text-center text-base text-slate-500 dark:text-slate-400">
               Sign in to the Ivorix admin panel
             </p>
             <div className="w-full">

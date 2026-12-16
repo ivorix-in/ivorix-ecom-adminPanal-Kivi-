@@ -3,14 +3,14 @@ import { Eye, EyeOff, LoaderCircle } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ApiError } from '@/shared/api';
-import { Button, Input, Label } from '@/shared/ui';
+import { Button, Input, Label } from '@/shared/core-components';
 import { useLogin } from '../hooks/useLogin';
 import { LoginFormSchema, type LoginInput } from '../model/schema';
 import { SocialSignIn } from './SocialSignIn';
 
-const labelClass = 'text-base font-normal text-slate-500';
+const labelClass = 'text-base font-normal text-slate-500 dark:text-slate-400';
 const fieldClass =
-  'h-13 rounded-xl border-slate-300 bg-white px-5 text-base text-slate-900 shadow-none placeholder:text-slate-500 focus-visible:border-[#6a3cf0] focus-visible:ring-[#6a3cf0]/25 aria-invalid:border-destructive [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_white] [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a]';
+  'h-13 rounded-xl border-slate-300 bg-white px-5 text-base text-slate-900 shadow-none placeholder:text-slate-500 focus-visible:border-[#6a3cf0] focus-visible:ring-[#6a3cf0]/25 aria-invalid:border-destructive [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_white] [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] dark:border-[#33374d] dark:bg-[#1d2030] dark:text-slate-100 dark:placeholder:text-slate-400 dark:[&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#1d2030] dark:[&:-webkit-autofill]:[-webkit-text-fill-color:#f1f5f9]';
 
 function messageFor(error: ApiError): string {
   if (error.code === 'RATE_LIMITED') {
@@ -100,7 +100,7 @@ export function LoginForm() {
               setShowPassword((shown) => !shown);
             }}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute inset-y-0 right-3 my-auto grid size-10 place-items-center rounded-md text-slate-500 hover:text-slate-800 focus-visible:ring-[3px] focus-visible:ring-[#6a3cf0]/30 focus-visible:outline-none"
+            className="absolute inset-y-0 right-3 my-auto grid size-10 place-items-center rounded-md text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 focus-visible:ring-[3px] focus-visible:ring-[#6a3cf0]/30 focus-visible:outline-none"
           >
             {showPassword ? <Eye className="size-6" /> : <EyeOff className="size-6" />}
           </button>
@@ -129,7 +129,7 @@ export function LoginForm() {
 
       <SocialSignIn />
 
-      <p className="text-center text-[15px] text-slate-500">
+      <p className="text-center text-[15px] text-slate-500 dark:text-slate-400">
         Forgot your password? Ask an owner to reset it.
       </p>
     </form>

@@ -35,7 +35,7 @@ function FacebookIcon() {
 }
 
 const buttonClass =
-  'flex h-12 items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white text-base font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-50 focus-visible:ring-[3px] focus-visible:ring-[#6a3cf0]/30 focus-visible:outline-none';
+  'flex h-12 items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white text-base font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-50 dark:border-[#33374d] dark:bg-[#1d2030] dark:text-slate-100 dark:hover:bg-[#252839] focus-visible:ring-[3px] focus-visible:ring-[#6a3cf0]/30 focus-visible:outline-none';
 
 /** Social sign-in buttons. The backend has no social login yet, so a click explains that. */
 export function SocialSignIn() {
@@ -47,10 +47,10 @@ export function SocialSignIn() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex w-full items-center gap-4 text-sm text-slate-500">
-        <span className="h-px flex-1 bg-slate-300" />
+      <div className="flex w-full items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <span className="h-px flex-1 bg-slate-300 dark:bg-[#33374d]" />
         Or continue with
-        <span className="h-px flex-1 bg-slate-300" />
+        <span className="h-px flex-1 bg-slate-300 dark:bg-[#33374d]" />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <button
@@ -75,7 +75,7 @@ export function SocialSignIn() {
         </button>
       </div>
       {notice && (
-        <p role="status" className="text-center text-sm text-slate-500">
+        <p role="status" className="text-center text-sm text-slate-500 dark:text-slate-400">
           {notice}
         </p>
       )}

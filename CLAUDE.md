@@ -35,8 +35,10 @@ pnpm typecheck && pnpm test   # must pass before you say "done"
 | `widgets/` | big self-contained UI blocks | `widgets/product-variants-table` |
 | `features/` | one user action with UI + mutation hook | `features/bulk-set-price`, `features/generate-variants` |
 | `entities/` | business entity: query hooks, types, small UI | `entities/product`, `entities/attribute`, `entities/category` |
-| `shared/` | ui kit, api client, lib, config — no business words | `shared/ui/button`, `shared/api/client.ts` |
+| `shared/` | ui kit, api client, lib, config — no business words | `shared/core-components/button`, `shared/api/client.ts` |
 
+- Page slices keep the screen file at the slice root: `pages/products/ProductsPage.tsx`, its parts in `components/`, its state and logic in `hooks/`.
+- Common components used by several screens (table, button, panel, charts) live in `shared/core-components`; build tables with its `DataTable`.
 - Each slice has a public `index.ts`; import `@/entities/product`, never deep paths.
 - Segments inside a slice: `components/` (UI), `hooks/` (custom hooks: TanStack Query queries and mutations), `model/` (types, schemas, stores), `lib/`, `config/`.
 - Add an `api/` segment to a slice **only when it needs real API logic** (mapping, combining several calls). Otherwise hooks call the generated functions directly.

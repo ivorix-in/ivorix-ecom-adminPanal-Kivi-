@@ -54,11 +54,11 @@ component/page → slice hook (TanStack Query) → generated function (shared/ap
 ```
 src/
 ├── app/        providers/, router.tsx, styles/
-├── pages/      <page>/components/ + index.ts
+├── pages/      <page>/<Name>Page.tsx + components/, hooks/, model/ + index.ts
 ├── widgets/    <widget>/components/ + index.ts
 ├── features/   <action>/components/, hooks/, model/ + index.ts
 ├── entities/   <thing>/hooks/, model/, components/ + index.ts
-└── shared/     ui/, api/ (client.ts, errors.ts, token.ts, schema.d.ts, generated/endpoints.ts), lib/ (money.ts, format.ts), config/, test/
+└── shared/     core-components/, api/ (client.ts, errors.ts, token.ts, schema.d.ts, generated/endpoints.ts), lib/ (money.ts, format.ts), config/, test/
 ```
 
 Segments inside a slice: `components/` (React UI), `hooks/` (custom hooks wrapping TanStack Query), `model/` (types, form schemas, stores), plus `lib/` and `config/` when needed. A slice gets an `api/` segment only when it needs real API logic (mapping, combining calls); otherwise its hooks call the generated functions in `shared/api/generated/endpoints.ts` directly.
