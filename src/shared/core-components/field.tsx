@@ -32,8 +32,8 @@ function Message({
 
 type TextFieldProps = Omit<ComponentProps<'input'>, 'prefix'> & {
   label: string;
-  hint?: string;
-  error?: string;
+  hint?: string | undefined;
+  error?: string | undefined;
   /** Icon or symbol inside the box, before the text. */
   prefix?: ReactNode;
 };

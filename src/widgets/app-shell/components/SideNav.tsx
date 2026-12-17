@@ -18,6 +18,7 @@ const sections: { title: string; items: Item[] }[] = [
     items: [
       { label: 'Products', icon: 'box', to: '/products' },
       { label: 'Categories', icon: 'grid', to: '/categories' },
+      { label: 'Brands', icon: 'award', to: '/brands' },
     ],
   },
   {
@@ -37,7 +38,12 @@ const sections: { title: string; items: Item[] }[] = [
   },
 ];
 
-export function SideNav() {
+/**
+ * Main navigation. On a phone it is a menu that slides in from the left (`open`, `onClose`);
+ * from `md` up it is a fixed column that is wide or narrow.
+ * The base classes describe the phone menu, which looks like the wide sidebar.
+ */
+export function SideNav({ open = false, onClose }: { open?: boolean; onClose?: () => void }) {
   const { wide, toggle } = useSidebar();
 
   return (
@@ -45,14 +51,19 @@ export function SideNav() {
       aria-label="Main"
       className={cn(
         surface,
-        'z-20 flex flex-col gap-3 py-4 transition-[width] duration-200 md:sticky md:top-5 md:h-[calc(100vh-2.5rem)] md:flex-none',
+        'flex flex-col gap-3 py-4 transition-[transform,visibility,width] duration-300',
+        // Phone: a fixed sheet that slides in; hidden (and out of the tab order) while closed.
+        'fixed inset-y-3 left-3 z-40 w-[min(300px,calc(100vw-1.5rem))] max-md:shadow-2xl',
+        open ? 'translate-x-0' : 'max-md:invisible max-md:-translate-x-[115%]',
+        // Desktop: a sticky column.
+        'md:sticky md:inset-y-auto md:top-5 md:left-auto md:z-20 md:h-[calc(100vh-2.5rem)] md:flex-none md:translate-x-0',
         wide ? 'md:w-60' : 'md:w-24',
       )}
     >
       <div
         className={cn(
-          'flex flex-none flex-col items-center gap-2',
-          wide && 'md:flex-row md:gap-3 md:px-3',
+          'flex flex-none items-center gap-3 px-3',
+          !wide && 'md:flex-col md:gap-2 md:px-0',
         )}
       >
         <span
@@ -61,7 +72,15 @@ export function SideNav() {
         >
           iv
         </span>
-        {wide && <span className="hidden text-base font-semibold md:block">Ivorix</span>}
+        <span className={cn('text-base font-semibold', !wide && 'md:hidden')}>Ivorix</span>
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={onClose}
+          className="ml-auto grid size-11 flex-none cursor-pointer place-items-center rounded-[14px] text-muted-foreground hover:bg-muted md:hidden"
+        >
+          <Icon name="close" size={18} />
+        </button>
         <button
           type="button"
           aria-label={wide ? 'Collapse sidebar' : 'Expand sidebar'}
@@ -79,38 +98,40 @@ export function SideNav() {
       {/* Only the links scroll, so the logo and the account stay put. */}
       <div
         className={cn(
-          'flex flex-wrap justify-center gap-2.5 md:min-h-0 md:flex-1 md:flex-col md:flex-nowrap md:items-center md:justify-start md:overflow-y-auto md:[scrollbar-width:none]',
-          wide && 'md:mt-5 md:items-stretch md:gap-4 md:px-2',
+          'mt-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 [scrollbar-width:none]',
+          wide ? 'md:mt-5' : 'md:mt-0 md:items-center md:gap-2.5 md:px-0',
         )}
       >
         {sections.map(({ title, items }) => (
-          // `contents` on mobile keeps all links in one wrapping row.
           <div
             key={title}
             role="group"
             aria-label={title}
-            className={cn(
-              'contents md:flex md:flex-col md:items-center md:gap-2.5',
-              wide && 'md:items-stretch md:gap-1',
-            )}
+            className={cn('flex flex-col gap-1', !wide && 'md:items-center md:gap-2.5')}
           >
-            {wide && (
-              <span
-                aria-hidden="true"
-                className="hidden px-3 text-[11px] font-semibold tracking-wider text-foreground uppercase md:block"
-              >
-                {title}
-              </span>
-            )}
+            <span
+              aria-hidden="true"
+              className={cn(
+                'px-3 text-[11px] font-semibold tracking-wider text-foreground uppercase',
+                !wide && 'md:hidden',
+              )}
+            >
+              {title}
+            </span>
             {items.map((item) => (
-              <NavItem key={item.label} item={item} wide={wide} />
+              <NavItem
+                key={item.label}
+                item={item}
+                wide={wide}
+                {...(onClose && { onNavigate: onClose })}
+              />
             ))}
           </div>
         ))}
       </div>
 
       {/* Inset, so the divider stops short of the card edges. */}
-      <div className={cn('mx-4 flex flex-none justify-center border-t pt-3', wide && 'md:mx-3')}>
+      <div className={cn('mx-3 flex flex-none justify-center border-t pt-3', !wide && 'md:mx-4')}>
         <AccountMenu wide={wide} />
       </div>
     </nav>

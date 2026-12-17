@@ -24,10 +24,33 @@ Admins configure these once; products are built from them. Setup order: Attribut
 - The admin product form is generated from the product type. Changing a product type's attributes does not delete existing product data; missing required specs are flagged.
 
 ### Category
-- Tree: `name`, `slug` (unique), `parentId?`, `ancestors[]` (`{ id, name, slug }`, kept in sync on move), `defaultProductTypeId?`, `image?`, `sortOrder`, `isActive`, `seo`.
+- Tree: `name`, `slug` (unique), `description?`, `image?` (an uploaded image, stored as a key), `parentId?`, `ancestors[]` (`{ id, name, slug }`, kept in sync on rename and move), `sortOrder`, `isActive`, `version`. `defaultProductTypeId?` comes with product types.
+- Up to 3 levels (a top-level category is level 1). Trees deeper than that are refused (400 on `parentId`), also when moving a category that has subcategories.
+- `name` is unique per parent (case-insensitive): "Accessories" may exist under Phones and under Laptops, not twice under Phones. `slug` is unique among all live categories and made from the name when not given; it does not follow a renamed category (links stay stable).
+- Move: `PATCH` with `parentId` (`null` = top level). A category can't be moved into itself or its own subcategories (422). The names and slugs stored in the `ancestors` of the whole subtree are rewritten (the rewrite is safe to repeat).
+- Visibility is `isActive`, changed only by the action endpoints `activate` and `deactivate` (never a field in PATCH; repeating one changes nothing). Deactivating a category does not change its subcategories: the storefront must hide a category whose parent is inactive.
+- Delete is a soft delete and frees the name and slug. Deleting a category deletes its whole branch: every subcategory below it is marked as deleted in the same action (rows are kept with `deletedAt`, nothing is erased), and the admin panel warns about this before it confirms. Once products exist, a category with products can't be deleted, only deactivated or moved (not enforced yet).
 - Product ↔ category is many-to-many with one `primaryCategoryId` (breadcrumbs, canonical URL).
-- A category with products or children can't be deleted, only deactivated or moved.
 - Category = where it's shown; Product Type = how its data is structured. They are independent.
+- Mutable resource: every change bumps `version`; `PATCH` accepts `If-Match: <version>` and answers 409 on mismatch.
+- Image: uploaded through `POST /admin/media/images` with `folder=categories` (same rules as the brand logo), then the returned `key` is sent with the category.
+- No SEO fields: the admin panel does not manage search-engine listing text; the storefront derives it from the name and description.
+
+### Brand
+- Fields: `name` (unique, case-insensitive), `slug` (unique, made from the name when not given), `description?`, `logo?` (an uploaded image, stored as a key), `websiteUrl?` (https), `origin?` (free text, e.g. "India"), `isFeatured`, `sortOrder`, `status`, `version`.
+- Status: `LISTED` (the storefront may show it), `UNLISTED` (hidden, can be listed), `BLOCKED` (banned by an admin: hidden, has a `blockedReason`, cannot be listed until unblocked).
+- Transitions are action endpoints, never a field in PATCH:
+  - `list`: UNLISTED → LISTED. A blocked brand is refused (422): unblock it first.
+  - `unlist`: LISTED → UNLISTED. A blocked brand is refused (422).
+  - `block` (reason required): LISTED or UNLISTED → BLOCKED.
+  - `unblock`: BLOCKED → UNLISTED (clears the reason). Listing again is a separate, deliberate step.
+  - Repeating an action when the brand is already in that state changes nothing.
+- A new brand starts `UNLISTED` unless created as `LISTED`; it is never created blocked.
+- Edit is allowed in any status. Name and slug are unique among live brands; the slug does not follow a renamed brand (links stay stable).
+- Delete is a soft delete and frees the name and slug. A `LISTED` brand must be unlisted first. Once products exist, a brand used by products can't be deleted, only blocked or unlisted (not enforced yet).
+- Only `LISTED` brands may appear on the storefront. Assigning a `BLOCKED` brand to a product will be refused (when products exist).
+- Mutable resource: every change bumps `version`; `PATCH` accepts `If-Match: <version>` and answers 409 on mismatch.
+- Logo: uploaded through `POST /admin/media/images` (PNG, JPEG or WebP, up to 2 MB, type checked from the file content), then the returned `key` is sent with the brand. Arbitrary URLs are not accepted.
 
 ### Product specs storage
 - Stored as `specs: [{ code, value }]` (attribute pattern) with a compound index on `specs.code` + `specs.value` for storefront filters.

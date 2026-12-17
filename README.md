@@ -28,7 +28,7 @@ To sign in you need an admin account. Create the first one in the backend repo w
 | `pnpm typecheck` | TypeScript strict check |
 | `pnpm test` | Vitest + Testing Library + MSW (API mocked, no backend needed) |
 | `pnpm format` | Prettier (code only; docs are not reformatted) |
-| `pnpm gen:api` | Regenerate API types and one typed function per endpoint (`src/shared/api/generated/endpoints.ts`) from the backend OpenAPI spec |
+| `pnpm gen:api` | Regenerate API types and one typed function per endpoint (`src/shared/api/generated/<tag>.endpoints.ts`, one file per API area) from the backend OpenAPI spec |
 
 Run `pnpm lint && pnpm typecheck && pnpm test` before opening a PR.
 
@@ -49,7 +49,7 @@ Read at build time by Vite (see [.env.example](.env.example)).
 ## How a screen talks to the API
 
 ```
-OpenAPI spec --pnpm gen:api--> shared/api/generated/endpoints.ts   (plain typed function per endpoint, never edited by hand)
+OpenAPI spec --pnpm gen:api--> shared/api/generated/<tag>.endpoints.ts   (plain typed function per endpoint, one file per tag, never edited by hand)
                                         |
 slice hooks/      custom hooks (TanStack Query) that call the generated functions
 slice components/ and pages call the hooks
@@ -66,7 +66,7 @@ src/
 ├── widgets/    app-shell (sidebar + header)
 ├── features/   login, logout
 ├── entities/   session, system
-└── shared/     api (typed client, errors, token, generated/endpoints.ts), config, lib, test helpers, ui (shadcn)
+└── shared/     api (typed client, errors, token, generated/<tag>.endpoints.ts), config, lib, test helpers, ui (shadcn)
 
 Each slice (entities, features, widgets, pages) groups its files into `hooks/`, `components/` and `model/`. Add an `api/` folder to a slice only when it needs real API logic (mapping, combining calls).
 ```

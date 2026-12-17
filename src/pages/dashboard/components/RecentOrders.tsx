@@ -27,10 +27,11 @@ const columns: Column<Order>[] = [
       </div>
     ),
   },
-  { header: 'Order', cell: (order) => order.number },
-  { header: 'Customer', cell: (order) => order.customer },
+  { header: 'Order', hideBelow: 'md', cell: (order) => order.number },
+  { header: 'Customer', hideBelow: 'sm', cell: (order) => order.customer },
   {
     header: 'Status',
+    hideBelow: 'md',
     cell: (order) => {
       const status = orderStatusMeta[order.status];
       return <StatusPill tone={status.pill} label={status.label} />;
@@ -57,7 +58,7 @@ export function RecentOrders() {
         columns={columns}
         rows={recentOrders}
         getRowKey={(order) => order.number}
-        className="min-w-[720px]"
+        className="sm:min-w-[520px] lg:min-w-[720px]"
       />
     </Panel>
   );

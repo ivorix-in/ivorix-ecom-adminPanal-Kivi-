@@ -53,7 +53,16 @@ const pillTones = {
 
 export type PillTone = keyof typeof pillTones;
 
-export function StatusPill({ tone, label }: { tone: PillTone; label: string }) {
+export function StatusPill({
+  tone,
+  label,
+  dot = true,
+}: {
+  tone: PillTone;
+  label: string;
+  /** The small dot before the label. */
+  dot?: boolean;
+}) {
   return (
     <span
       className={cn(
@@ -61,7 +70,7 @@ export function StatusPill({ tone, label }: { tone: PillTone; label: string }) {
         pillTones[tone],
       )}
     >
-      <span className="size-1.5 rounded-full bg-current" />
+      {dot && <span className="size-1.5 rounded-full bg-current" />}
       {label}
     </span>
   );

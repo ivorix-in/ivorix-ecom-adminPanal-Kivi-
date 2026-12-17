@@ -70,7 +70,7 @@ export function Dialog({
       onClose={onClose}
       className="m-auto w-[min(400px,calc(100%-32px))] rounded-[26px]"
     >
-      <div className="p-6">
+      <div className="p-5 sm:p-6">
         {icon && (
           <span className="mb-4 grid size-[50px] place-items-center rounded-2xl bg-destructive/12 text-(--danger-text)">
             <Icon name={icon} size={24} />
@@ -80,22 +80,37 @@ export function Dialog({
           {title}
         </h2>
         <div className="text-muted-foreground">{children}</div>
-        <div className="mt-6 flex flex-wrap justify-end gap-2.5">{actions}</div>
+        <div className="mt-6 flex flex-wrap justify-end gap-2.5 max-sm:*:flex-1">{actions}</div>
       </div>
     </Modal>
   );
 }
 
+const drawerWidth = {
+  default: 'w-[min(340px,88%)]',
+  /** For forms with many fields. */
+  wide: 'w-[min(560px,100%)]',
+};
+
 /** Side panel on the right. Render it only while it is open. */
-export function Drawer({ title, onClose, children, actions }: ModalProps & { actions: ReactNode }) {
+export function Drawer({
+  title,
+  onClose,
+  children,
+  actions,
+  size = 'default',
+}: ModalProps & { actions: ReactNode; size?: keyof typeof drawerWidth }) {
   const id = useId();
   return (
     <Modal
       labelledBy={id}
       onClose={onClose}
-      className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(340px,88%)] rounded-l-3xl"
+      className={cn(
+        'my-0 mr-0 ml-auto h-dvh max-h-none max-w-full rounded-l-3xl max-sm:rounded-none',
+        drawerWidth[size],
+      )}
     >
-      <div className="flex h-full flex-col gap-4 p-6">
+      <div className="flex h-full flex-col gap-4 p-4 sm:p-6">
         <div className="flex items-center justify-between">
           <h2 id={id} className="text-[19px] font-semibold">
             {title}
@@ -109,7 +124,10 @@ export function Drawer({ title, onClose, children, actions }: ModalProps & { act
             <Icon name="close" size={18} />
           </button>
         </div>
-        {children}
+        {/* The content scrolls, so the title and the buttons stay in view. */}
+        <div className="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 py-1">
+          {children}
+        </div>
         <div className="mt-auto flex gap-2.5 *:flex-1">{actions}</div>
       </div>
     </Modal>

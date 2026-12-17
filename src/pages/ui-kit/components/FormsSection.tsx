@@ -46,6 +46,7 @@ export function FormsSection() {
   const [quantity, setQuantity] = useState(12);
   const [price, setPrice] = useState(3500);
   const [files, setFiles] = useState<File[]>([]);
+  const [logo, setLogo] = useState<File[]>([]);
 
   const toggle = (list: string[], name: string) =>
     list.includes(name) ? list.filter((item) => item !== name) : [...list, name];
@@ -101,6 +102,13 @@ export function FormsSection() {
             options={statuses}
             value={status}
             onChange={setStatus}
+          />
+          <Select
+            inline
+            label="Show"
+            options={categories}
+            value={category}
+            onChange={setCategory}
           />
           <TextArea
             label="Long text"
@@ -192,6 +200,14 @@ export function FormsSection() {
             ))}
           </ul>
         )}
+        <UploadBox
+          title="Add a logo"
+          hint="One PNG, JPEG or WebP, up to 2 MB"
+          accept="image/png,image/jpeg,image/webp"
+          multiple={false}
+          onFiles={setLogo}
+        />
+        {logo[0] && <p className="text-[13px] text-muted-foreground">{logo[0].name}</p>}
       </Block>
     </>
   );

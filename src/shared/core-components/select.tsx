@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { cn, useDismiss } from '@/shared/lib';
 import { Checkbox } from './choice';
 import { Icon } from './icon';
+import { POPUP_ITEM, POPUP_SURFACE } from './popup';
 
 export interface Option {
   value: string;
@@ -12,8 +13,7 @@ export interface Option {
 
 const trigger =
   'flex min-h-[46px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-[14px] border border-input bg-card px-4 py-1.5 text-left text-[15px] focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-accent focus-visible:outline-none';
-const popup =
-  'absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-[18px] border bg-card p-2 shadow-[0_18px_44px_rgba(30,34,70,.14)]';
+const popup = cn('absolute inset-x-0 max-h-72 overflow-y-auto', POPUP_SURFACE);
 
 function Dot({ color }: { color: string | undefined }) {
   if (!color) return null;
@@ -23,10 +23,16 @@ function Dot({ color }: { color: string | undefined }) {
 function Dropdown({
   label,
   summary,
+  inline = false,
+  dropUp = false,
   children,
 }: {
   label: string;
   summary: ReactNode;
+  /** Label beside the field instead of above it. */
+  inline?: boolean;
+  /** Open the list above the field instead of below it. */
+  dropUp?: boolean;
   children: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -36,9 +42,9 @@ function Dropdown({
   const ref = useDismiss<HTMLDivElement>(open, close);
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-sm font-semibold">{label}</span>
-      <div ref={ref} className="relative">
+    <div className={inline ? 'flex items-center gap-3' : 'flex flex-col gap-1.5'}>
+      <span className={cn('text-sm font-semibold', inline && 'flex-none')}>{label}</span>
+      <div ref={ref} className={cn('relative', inline && 'min-w-0 flex-1')}>
         <button
           type="button"
           aria-label={label}
@@ -52,7 +58,11 @@ function Dropdown({
           {summary}
           <Icon name="chevronDown" size={18} />
         </button>
-        {open && <div className={popup}>{children(close)}</div>}
+        {open && (
+          <div className={cn(popup, dropUp ? 'bottom-full mb-2' : 'top-full mt-2')}>
+            {children(close)}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -63,16 +73,24 @@ export function Select({
   options,
   value,
   onChange,
+  inline,
+  dropUp,
 }: {
   label: string;
   options: Option[];
   value: string;
   onChange: (value: string) => void;
+  /** Put the label to the left of the field (for filter rows). */
+  inline?: boolean;
+  /** Open the list above the field, for a select at the bottom of the page. */
+  dropUp?: boolean;
 }) {
   const selected = options.find((option) => option.value === value);
   return (
     <Dropdown
       label={label}
+      {...(inline && { inline })}
+      {...(dropUp && { dropUp })}
       summary={
         <span className="flex items-center gap-2.5">
           <Dot color={selected?.dot} />
@@ -89,7 +107,7 @@ export function Select({
               role="option"
               aria-selected={option.value === value}
               className={cn(
-                'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left hover:bg-muted',
+                POPUP_ITEM,
                 option.value === value && 'bg-accent font-semibold text-accent-foreground',
               )}
               onClick={() => {
@@ -159,12 +177,12 @@ export function MultiSelect({
             onChange={(event) => {
               setSearch(event.target.value);
             }}
-            className="mb-1.5 h-10 w-full rounded-xl bg-muted px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mb-1.5 h-10 w-full rounded-xl border border-input bg-(--field) px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           {matches.map((option) => (
             <Checkbox
               key={option.value}
-              className="rounded-xl px-3 hover:bg-muted"
+              className="rounded-xl px-3 hover:bg-accent hover:text-accent-foreground"
               checked={values.includes(option.value)}
               onChange={() => {
                 toggle(option.value);

@@ -145,7 +145,7 @@ export function DatePicker({
           {formatDay(value)}
         </button>
         {open && (
-          <div className="absolute top-full left-0 z-30 mt-2 w-[min(340px,80vw)] rounded-[18px] border bg-card p-3.5 shadow-[0_18px_44px_rgba(30,34,70,.14)]">
+          <div className="absolute top-full left-0 z-30 mt-2 w-[min(340px,80vw)] rounded-[18px] border border-input bg-popover p-3.5 shadow-[0_18px_44px_rgba(30,34,70,.16)] dark:shadow-[0_18px_44px_rgba(0,0,0,.6)]">
             <Calendar
               month={month}
               selected={value}

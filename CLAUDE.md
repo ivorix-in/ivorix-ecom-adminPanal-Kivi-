@@ -8,10 +8,10 @@ The platform is 3 separate repos. This app only talks to **ivorix-ecom-backend**
 
 ```bash
 pnpm install
-pnpm gen:api        # regenerate src/shared/api/schema.d.ts and generated/endpoints.ts from the backend spec
+pnpm gen:api        # regenerate src/shared/api/schema.d.ts and generated/*.endpoints.ts from the backend spec
 pnpm dev            # :5173
 pnpm lint           # ESLint + Steiger (FSD rules)
-pnpm typecheck && pnpm test   # must pass before you say "done"
+pnpm typecheck && pnpm test   # must pass before you say "done" (not for small changes, see below)
 ```
 
 `gen:api` reads `VITE_OPENAPI_URL` (default `http://localhost:4000/api/v1/openapi.json`).
@@ -24,7 +24,7 @@ pnpm typecheck && pnpm test   # must pass before you say "done"
 4. **Money from the API is integer minor units.** Show rupees, submit minor units (`shared/lib/money`).
 5. **The backend is the authority.** Client validation is for UX; always show server errors on the right fields.
 6. **TypeScript strict, no `any`.** Every async view handles loading, empty, error.
-7. **Small, focused changes** with tests for logic.
+7. **Small, focused changes** with tests for logic. Small UI changes need no tests (see "Small changes").
 
 ## UI rules
 
@@ -71,7 +71,7 @@ Older screens still hand-build some controls. When you change one of them, move 
 - Segments inside a slice: `components/` (UI), `hooks/` (custom hooks: TanStack Query queries and mutations), `model/` (types, schemas, stores), `lib/`, `config/`.
 - Add an `api/` segment to a slice **only when it needs real API logic** (mapping, combining several calls). Otherwise hooks call the generated functions directly.
 
-Data flow: `OpenAPI spec → pnpm gen:api → shared/api/generated/endpoints.ts → slice hooks/ → components and pages`.
+Data flow: `OpenAPI spec → pnpm gen:api → shared/api/generated/<tag>.endpoints.ts → slice hooks/ → components and pages`.
 
 ## API client
 
@@ -83,7 +83,7 @@ export const api = createClient<paths>({ baseUrl: env.apiUrl, credentials: 'incl
 // middleware: attach access token, on 401 → refresh once → retry; unwrap() maps error bodies to ApiError
 ```
 
-`pnpm gen:api` also writes `shared/api/generated/endpoints.ts`: one plain typed function per operation (`getStoreHealth()`, `postAdminAuthLogin(body)`), named from the operationId or from method + path. Import them from `@/shared/api` inside hooks; never edit the file by hand.
+`pnpm gen:api` also writes `shared/api/generated/<tag>.endpoints.ts`, one file per OpenAPI tag (`brands.endpoints.ts`, `categories.endpoints.ts`, ...) and an `index.ts` that re-exports them. Each holds one plain typed function per operation (`getStoreHealth()`, `postAdminAuthLogin(body)`), named from the operationId or from method + path. Import them from `@/shared/api` inside hooks, never from a generated file directly; never edit the files by hand.
 
 Types: `type ProductDto = components['schemas']['ProductDto']` (alias in the entity's `model/types.ts`).
 
@@ -120,6 +120,14 @@ export const productKeys = {
 | `api-types` | Backend contract changed, or a new endpoint needs to be called |
 | `testing` | Writing or fixing tests |
 | `code-review` | Reviewing a diff before merge |
+
+## Small changes
+
+A small change is a few lines with no new behaviour: a text, a colour or spacing, an icon, a label, a layout tweak, a rename. For these, especially UI changes:
+
+- Don't run the tests, don't open the browser to look at it, and don't write new tests.
+- Make the change, then say plainly that nothing was run. Don't claim it was verified.
+- If the user asks for a check, or the change touches logic, forms, permissions, API calls or generated types, treat it as a normal change and run lint, typecheck and tests.
 
 ## Don't
 

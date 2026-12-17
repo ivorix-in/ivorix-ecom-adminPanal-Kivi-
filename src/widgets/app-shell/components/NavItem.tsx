@@ -10,11 +10,23 @@ export interface Item {
   to?: string;
 }
 
-/** Stacked icon over label when narrow; a full-width row when wide (desktop only). */
-export function NavItem({ item, wide }: { item: Item; wide: boolean }) {
+/**
+ * A full-width row (phone menu, and the wide sidebar on desktop).
+ * On desktop with a narrow sidebar it becomes an icon with its label underneath.
+ */
+export function NavItem({
+  item,
+  wide,
+  onNavigate,
+}: {
+  item: Item;
+  wide: boolean;
+  /** Called after the link is followed, e.g. to close the phone menu. */
+  onNavigate?: () => void;
+}) {
   const itemClass = cn(
-    'relative flex w-20 flex-none flex-col items-center gap-1 py-1 text-[13px]',
-    wide && 'md:w-full md:flex-row md:gap-3 md:px-3 md:py-0.5 md:text-sm',
+    'relative flex min-h-12 w-full flex-none items-center gap-3 px-3 py-0.5 text-sm',
+    !wide && 'md:min-h-0 md:w-20 md:flex-col md:gap-1 md:px-0 md:py-1 md:text-[13px]',
   );
 
   const body = (active: boolean) => (
@@ -22,8 +34,8 @@ export function NavItem({ item, wide }: { item: Item; wide: boolean }) {
       {active && (
         <span
           className={cn(
-            'absolute top-4 -left-2 h-[22px] w-1 rounded-r bg-primary',
-            wide && 'md:top-2.5 md:left-0',
+            'absolute top-2.5 left-0 h-[22px] w-1 rounded-r bg-primary',
+            !wide && 'md:top-4 md:-left-2',
           )}
         />
       )}
@@ -43,8 +55,8 @@ export function NavItem({ item, wide }: { item: Item; wide: boolean }) {
       {item.badge !== undefined && (
         <span
           className={cn(
-            'absolute top-0 right-3 grid h-[21px] min-w-[21px] place-items-center rounded-full border-[1.5px] border-card bg-primary px-1 text-[11px] font-semibold text-white',
-            wide && 'md:static md:ml-auto',
+            'ml-auto grid h-[21px] min-w-[21px] place-items-center rounded-full border-[1.5px] border-card bg-primary px-1 text-[11px] font-semibold text-white',
+            !wide && 'md:absolute md:top-0 md:right-3 md:ml-0',
           )}
         >
           {item.badge}
@@ -64,6 +76,7 @@ export function NavItem({ item, wide }: { item: Item; wide: boolean }) {
     <NavLink
       to={item.to}
       end
+      {...(onNavigate && { onClick: onNavigate })}
       className={({ isActive }) =>
         cn(
           itemClass,

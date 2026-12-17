@@ -31,7 +31,7 @@ export { TextArea, TextField } from './field';
 export { LineChart } from './line-chart';
 export { MediaCard } from './media-card';
 export { Menu, type MenuItem } from './menu';
-export { Pagination } from './pagination';
+export { PageSizeSelect, Pagination } from './pagination';
 export { QuantityStepper } from './quantity-stepper';
 export { RangeBar } from './range-bar';
 export { RangeSlider } from './range-slider';

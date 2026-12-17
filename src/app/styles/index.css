@@ -9,6 +9,7 @@
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
+  --popover: #ffffff;
   --primary: #6a3cf0;
   --primary-foreground: #ffffff;
   --secondary: oklch(0.97 0 0);
@@ -33,6 +34,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -47,6 +49,61 @@
   --color-ring: var(--ring);
 }
 
+/* Toast: slides in with a small overshoot, the tick pops, a ring spreads, a bar counts the time down. */
+@theme {
+  --animate-toast-in: toast-in 520ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  --animate-toast-pop: toast-pop 560ms cubic-bezier(0.3, 1.4, 0.5, 1) 220ms both;
+  --animate-toast-ring: toast-ring 900ms ease-out 300ms both;
+  --animate-toast-timer: toast-timer 4s linear forwards;
+
+  @keyframes toast-in {
+    0% {
+      opacity: 0;
+      transform: translateX(110%) scale(0.92);
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(-8px) scale(1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+  @keyframes toast-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0) rotate(-60deg);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.25) rotate(8deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+  @keyframes toast-ring {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+  @keyframes toast-timer {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+}
+
 /* Colours that components or charts need beyond the basic tokens. */
 :root {
   --panel-border: #eff0f6;
@@ -56,6 +113,7 @@
   --selected: #efeffd;
   --icon-strong: #4d5368;
   --danger-text: #a93232;
+  --success-text: #17694a;
   --warning-text: #7d5600;
   --bar-violet-end: #a5a4f3;
   --bar-green-end: #b5dfd3;
@@ -74,6 +132,7 @@
   --foreground: #e8e9f3;
   --card: #171926;
   --card-foreground: #e8e9f3;
+  --popover: #22263b;
   --primary: #6a68e4;
   --secondary: #232638;
   --secondary-foreground: #e8e9f3;
@@ -92,6 +151,7 @@
   --selected: #232447;
   --icon-strong: #c3c7d9;
   --danger-text: #ff9b9b;
+  --success-text: #6fd3a8;
   --warning-text: #f0c463;
   --bar-violet-end: #3a3a86;
   --bar-green-end: #235448;
@@ -112,6 +172,17 @@
   }
 }
 
+/* Phones: a page never scrolls sideways, and a field is 16px so iOS does not zoom in when it is focused. */
+body {
+  overflow-x: clip;
+}
+@media (max-width: 767px) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  textarea {
+    font-size: 16px;
+  }
+}
+
 /* Signed-in screens follow the admin design; the login screen keeps the base theme. */
 .admin-theme {
   --background: #fafbfe;
@@ -122,6 +193,7 @@
   --accent: #eeeefc;
   --accent-foreground: #4a48cc;
   --card: #ffffff;
+  --popover: #ffffff;
   --border: #eceef5;
   --input: #e0e3ee;
   --ring: #4a48cc;
@@ -135,6 +207,7 @@
   --background: #0f111a;
   --foreground: #e8e9f3;
   --card: #171926;
+  --popover: #22263b;
   --primary: #6a68e4;
   --muted: #1f2233;
   --muted-foreground: #9aa0b8;

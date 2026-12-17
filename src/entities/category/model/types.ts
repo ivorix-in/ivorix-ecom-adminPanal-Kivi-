@@ -1,21 +1,8 @@
-import type { Tone } from '@/shared/lib';
-import type { Art } from '@/shared/core-components';
+import type { components, paths } from '@/shared/api';
 
-/** Shape of the dummy data; replaced by the API DTO once catalog endpoints exist. */
-export interface Subcategory {
-  id: string;
-  name: string;
-  productCount: number;
-  visible: boolean;
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  tone: Tone;
-  subcategories: Subcategory[];
-  options: { name: string; values: string[] }[];
-  fields: { name: string; type: string; required: boolean }[];
-  pricePerVariant: boolean;
-  art: Art;
-}
+export type CategoryDto = components['schemas']['CategoryDto'];
+export type CategoryNodeDto = components['schemas']['CategoryNodeDto'];
+export type CategorySummary = components['schemas']['CategorySummaryDto'];
+export type CategoryListQuery = NonNullable<
+  paths['/admin/categories']['get']['parameters']['query']
+>;

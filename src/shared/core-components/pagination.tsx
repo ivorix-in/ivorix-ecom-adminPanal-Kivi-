@@ -1,5 +1,34 @@
+import { PAGE_SIZES } from '@/shared/lib';
 import { Button } from './button';
 import { Icon } from './icon';
+import { Select } from './select';
+
+/** "Per page" dropdown that goes with `Pagination`: how many rows the table shows. */
+export function PageSizeSelect({
+  value,
+  onChange,
+  sizes = PAGE_SIZES,
+}: {
+  value: number;
+  onChange: (size: number) => void;
+  /** The sizes to offer; defaults to the ones every table uses. */
+  sizes?: readonly number[];
+}) {
+  return (
+    <div className="w-44">
+      <Select
+        inline
+        dropUp
+        label="Per page"
+        options={sizes.map((size) => ({ value: String(size), label: String(size) }))}
+        value={String(value)}
+        onChange={(next) => {
+          onChange(Number(next));
+        }}
+      />
+    </div>
+  );
+}
 
 export function Pagination({
   page,

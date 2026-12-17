@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/shared/lib';
 
+/** Screen widths a column is hidden below, so phones keep only the columns that matter. */
+const hiddenBelow = {
+  sm: 'max-sm:hidden',
+  md: 'max-md:hidden',
+  lg: 'max-lg:hidden',
+} as const;
+
 export interface Column<Row> {
   header: string;
   cell: (row: Row) => ReactNode;
@@ -9,6 +16,8 @@ export interface Column<Row> {
   /** The cell that names the row; rendered as a row header. */
   rowHeader?: boolean;
   className?: string;
+  /** Hides the column (header and cells) on screens narrower than this: `sm` 640px, `md` 768px, `lg` 1024px. */
+  hideBelow?: keyof typeof hiddenBelow;
   /** Replaces the header text, e.g. with a sort button; `header` stays the column's key. */
   headerContent?: ReactNode;
   ariaSort?: 'ascending' | 'descending' | 'none';
@@ -38,7 +47,10 @@ export function DataTable<Row>({
                 key={column.header}
                 scope="col"
                 aria-sort={column.ariaSort}
-                className={cn(column.numeric && 'numeric')}
+                className={cn(
+                  column.numeric && 'numeric',
+                  column.hideBelow && hiddenBelow[column.hideBelow],
+                )}
               >
                 {column.headerContent ?? column.header}
               </th>
@@ -54,7 +66,11 @@ export function DataTable<Row>({
                   <Cell
                     key={column.header}
                     {...(column.rowHeader && { scope: 'row' })}
-                    className={cn(column.numeric && 'numeric', column.className)}
+                    className={cn(
+                      column.numeric && 'numeric',
+                      column.hideBelow && hiddenBelow[column.hideBelow],
+                      column.className,
+                    )}
                   >
                     {column.cell(row)}
                   </Cell>

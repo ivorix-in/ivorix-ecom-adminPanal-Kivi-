@@ -57,16 +57,27 @@ export function ProductTable({
         </button>
       ),
     },
-    { header: 'Stock cover', cell: (product) => <StockCover product={product} /> },
-    { header: 'On hand', numeric: true, cell: (product) => getStockSummary(product).onHand },
+    { header: 'Stock cover', hideBelow: 'md', cell: (product) => <StockCover product={product} /> },
+    {
+      header: 'On hand',
+      numeric: true,
+      hideBelow: 'sm',
+      cell: (product) => getStockSummary(product).onHand,
+    },
     {
       header: 'Price',
       numeric: true,
       cell: (product) => formatRupees(getStockSummary(product).fromPrice),
     },
-    { header: 'Margin', numeric: true, cell: (product) => `${product.marginPercent}%` },
+    {
+      header: 'Margin',
+      numeric: true,
+      hideBelow: 'md',
+      cell: (product) => `${product.marginPercent}%`,
+    },
     {
       header: 'Next step',
+      hideBelow: 'lg',
       cell: (product) => (
         <StatusPill
           tone={stockStatusMeta[getStockSummary(product).status].pill}
@@ -82,7 +93,7 @@ export function ProductTable({
       rows={products}
       getRowKey={(product) => product.sku}
       isSelected={(product) => product.sku === selectedSku}
-      className="data-table-dense min-w-[680px]"
+      className="data-table-dense sm:min-w-[440px] md:min-w-[680px]"
     />
   );
 }

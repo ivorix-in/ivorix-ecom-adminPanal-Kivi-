@@ -7,7 +7,7 @@ export const surface =
 
 /** White rounded block that every screen is built from. */
 export function Panel({ className, ...props }: ComponentProps<'section'>) {
-  return <section className={cn(surface, 'min-w-0 p-6 sm:px-7', className)} {...props} />;
+  return <section className={cn(surface, 'min-w-0 p-4 sm:p-6 sm:px-7', className)} {...props} />;
 }
 
 export function PanelHeader({
@@ -41,8 +41,10 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3.5">
-      <div>
-        <h1 className="text-[29px] leading-9 font-semibold tracking-tight">{title}</h1>
+      <div className="min-w-0">
+        <h1 className="text-2xl leading-8 font-semibold tracking-tight sm:text-[29px] sm:leading-9">
+          {title}
+        </h1>
         <p className="mt-0.5 text-muted-foreground">{description}</p>
       </div>
       <div className="flex flex-wrap gap-2.5">{children}</div>

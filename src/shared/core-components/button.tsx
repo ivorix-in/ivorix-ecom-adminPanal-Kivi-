@@ -22,6 +22,11 @@ const buttonVariants = cva(
         plain: 'rounded-full font-semibold text-accent-foreground hover:bg-accent',
         danger:
           'rounded-full bg-linear-to-b from-[#cf4b4b] to-[#b23333] font-semibold text-white shadow-sm hover:brightness-110',
+        // Soft status colours for actions that switch something off or on.
+        warning:
+          'rounded-full bg-(--bar-amber-end) font-semibold text-(--warning-text) hover:brightness-95',
+        success:
+          'rounded-full bg-(--bar-green-end) font-semibold text-(--success-text) hover:brightness-95',
       },
       size: {
         default: 'h-9 px-4 py-2',

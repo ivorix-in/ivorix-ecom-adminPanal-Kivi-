@@ -26,7 +26,7 @@ Report findings grouped as **Must fix**, **Should fix**, **Nice to have**, each 
 
 ## Contracts
 - [ ] Backend: shapes in Zod + registered in OpenAPI; spec regenerated and committed
-- [ ] Frontends: types come from the generated `schema.d.ts`; calls go through the generated `endpoints.ts` functions, from hooks; no hand-written duplicates of API types or URL strings in components
+- [ ] Frontends: types come from the generated `schema.d.ts`; calls go through the generated `*.endpoints.ts` functions, from hooks; no hand-written duplicates of API types or URL strings in components
 
 ## Security
 - [ ] Auth + permission checks on every admin route

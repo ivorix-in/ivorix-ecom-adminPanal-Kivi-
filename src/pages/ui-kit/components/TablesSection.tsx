@@ -6,6 +6,7 @@ import {
   DataTable,
   EmptyState,
   Icon,
+  PageSizeSelect,
   Pagination,
   SkeletonRows,
   StatusPill,
@@ -49,7 +50,7 @@ const orders: Order[] = (
   ] as const
 ).map(([customer, amount, status], index) => ({ id: 1084 - index, customer, amount, status }));
 
-const PAGE_SIZE = 5;
+const PAGE_SIZES = [5, 10, 20];
 
 type SortKey = 'id' | 'customer' | 'amount';
 
@@ -61,6 +62,7 @@ function OrdersTable() {
   });
   const [selected, setSelected] = useState<number[]>([1083, 1082]);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0] ?? 5);
 
   const query = search.trim().toLowerCase();
   const matches = orders
@@ -68,9 +70,9 @@ function OrdersTable() {
       `#${String(order.id)} ${order.customer} ${order.status}`.toLowerCase().includes(query),
     )
     .sort((a, b) => (a[sort.key] < b[sort.key] ? -1 : 1) * sort.direction);
-  const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(matches.length / pageSize));
   const current = Math.min(page, pageCount);
-  const rows = matches.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  const rows = matches.slice((current - 1) * pageSize, current * pageSize);
   const allOn = rows.length > 0 && rows.every((row) => selected.includes(row.id));
 
   const sortable = (key: SortKey, header: string) => ({
@@ -130,6 +132,8 @@ function OrdersTable() {
     { ...sortable('customer', 'Customer'), cell: (order) => order.customer },
     {
       header: 'Status',
+      // Hidden on phones; `hideBelow` takes a column away below 'sm', 'md' or 'lg'.
+      hideBelow: 'sm',
       cell: (order) => <StatusPill tone={tones[order.status]} label={order.status} />,
     },
     {
@@ -174,7 +178,7 @@ function OrdersTable() {
         )}
       </div>
       <DataTable
-        className="w-full min-w-[700px]"
+        className="w-full sm:min-w-[700px]"
         columns={columns}
         rows={rows}
         getRowKey={(order) => String(order.id)}
@@ -187,7 +191,17 @@ function OrdersTable() {
         <span className="text-muted-foreground">
           Showing {rows.length} of {matches.length} orders
         </span>
-        <Pagination page={current} pageCount={pageCount} onChange={setPage} />
+        <div className="flex flex-wrap items-center gap-3">
+          <PageSizeSelect
+            sizes={PAGE_SIZES}
+            value={pageSize}
+            onChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+          />
+          <Pagination page={current} pageCount={pageCount} onChange={setPage} />
+        </div>
       </div>
     </>
   );

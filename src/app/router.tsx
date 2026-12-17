@@ -17,6 +17,20 @@ const screens: RouteObject[] = [
     lazy: async () => ({ Component: (await import('@/pages/categories')).CategoriesPage }),
   },
   {
+    path: 'categories/:id',
+    lazy: async () => ({
+      Component: (await import('@/pages/category-details')).CategoryDetailsPage,
+    }),
+  },
+  {
+    path: 'brands',
+    lazy: async () => ({ Component: (await import('@/pages/brands')).BrandsPage }),
+  },
+  {
+    path: 'brands/:id',
+    lazy: async () => ({ Component: (await import('@/pages/brand-details')).BrandDetailsPage }),
+  },
+  {
     path: 'ui-kit',
     lazy: async () => ({ Component: (await import('@/pages/ui-kit')).UiKitPage }),
   },

@@ -39,13 +39,20 @@ const icons = {
   pencil: 'M5 19l1-4L16 5l3 3L9 18z',
   chevronLeft: 'M15 6l-6 6 6 6',
   close: 'M6 6l12 12M18 6 6 18',
+  menu: 'M4 7h16M4 12h16M4 17h16',
   minus: 'M5 12h14',
   more: 'M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  moreVertical:
+    'M12 2.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM12 16.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z',
   trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   upload: 'M12 16V5M8 9l4-4 4 4M5 20h14',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
   logout: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
+  award: 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 13 7 21l5-3 5 3-1.5-8',
+  eyeOff:
+    'M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.3 4 9 6a12.6 12.6 0 0 1-2.5 3.5M6.4 6.5C4.3 7.9 2.9 10 2.5 12c.7 2 4 6 9.5 6 1.4 0 2.6-.3 3.7-.7M9.9 9.9a3 3 0 0 0 4.2 4.2',
+  ban: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8',
 } as const;
 
 export type IconName = keyof typeof icons;
@@ -66,12 +73,16 @@ const outlined = new Set<IconName>([
   'pencil',
   'chevronLeft',
   'close',
+  'menu',
   'minus',
   'trash',
   'copy',
   'upload',
   'info',
   'logout',
+  'award',
+  'eyeOff',
+  'ban',
 ]);
 
 type IconProps = SVGProps<SVGSVGElement> & { name: IconName; size?: number };

@@ -1,8 +1,8 @@
 import { cn } from '@/shared/lib';
 
 const list = {
-  pill: 'inline-flex flex-wrap gap-0.5 self-start rounded-2xl bg-(--segment) p-1',
-  underline: 'flex flex-wrap gap-6 border-b border-input',
+  pill: 'inline-flex max-w-full flex-wrap gap-0.5 self-start rounded-2xl bg-(--segment) p-1',
+  underline: 'flex flex-wrap gap-x-6 border-b border-input',
   side: 'flex flex-col gap-1',
 };
 

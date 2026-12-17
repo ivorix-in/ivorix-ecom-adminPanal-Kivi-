@@ -35,7 +35,7 @@ const questions = [
 ];
 
 export function OverlaysSection() {
-  const [open, setOpen] = useState<'dialog' | 'drawer'>();
+  const [open, setOpen] = useState<'dialog' | 'drawer' | 'wide-drawer'>();
   const [toasts, setToasts] = useState<ToastMessage[]>([{ id: 0, text: 'Linen shirt saved' }]);
   const [count, setCount] = useState(1);
 
@@ -68,6 +68,15 @@ export function OverlaysSection() {
             }}
           >
             Open side panel
+          </Button>
+          <Button
+            variant="surface"
+            size="pill"
+            onClick={() => {
+              setOpen('wide-drawer');
+            }}
+          >
+            Open wide panel
           </Button>
         </div>
         {open === 'dialog' && (
@@ -111,6 +120,30 @@ export function OverlaysSection() {
             <TextField label="Units received" inputMode="numeric" placeholder="60" />
           </Drawer>
         )}
+        {open === 'wide-drawer' && (
+          <Drawer
+            title="Add brand"
+            size="wide"
+            onClose={close}
+            actions={
+              <>
+                <Button variant="surface" size="pill" onClick={close}>
+                  Cancel
+                </Button>
+                <Button variant="brand" size="pill" onClick={close}>
+                  Save brand
+                </Button>
+              </>
+            }
+          >
+            <TextField label="Brand name" placeholder="Acme Sports" />
+            <TextField label="Website" placeholder="https://acme.example.com" />
+            <p className="text-[13px] text-muted-foreground">
+              The wide panel is for forms with many fields. Its content scrolls; the title and the
+              buttons stay in view.
+            </p>
+          </Drawer>
+        )}
       </Block>
 
       <Block title="Menus" className="flex-[1_1_380px]">
@@ -130,6 +163,35 @@ export function OverlaysSection() {
                 icon: 'copy',
                 onSelect: () => {
                   notify('Product duplicated');
+                },
+              },
+              {
+                label: 'Delete',
+                icon: 'trash',
+                danger: true,
+                onSelect: () => {
+                  setOpen('dialog');
+                },
+              },
+            ]}
+          />
+          <Menu
+            iconOnly
+            align="end"
+            label="Row actions"
+            items={[
+              {
+                label: 'View details',
+                icon: 'info',
+                onSelect: () => {
+                  notify('Details opened');
+                },
+              },
+              {
+                label: 'Edit',
+                icon: 'pencil',
+                onSelect: () => {
+                  notify('Editing');
                 },
               },
               {

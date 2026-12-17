@@ -72,8 +72,12 @@ const icons: IconName[] = [
   'percent',
   'rupee',
   'eye',
+  'eyeOff',
+  'ban',
+  'award',
   'star',
   'logout',
+  'menu',
 ];
 
 export function FoundationsSection() {
@@ -98,6 +102,14 @@ export function FoundationsSection() {
           <Button variant="danger" size="pill">
             <Icon name="trash" />
             Delete
+          </Button>
+          <Button variant="warning" size="pill">
+            <Icon name="eyeOff" />
+            Deactivate
+          </Button>
+          <Button variant="success" size="pill">
+            <Icon name="eye" />
+            Activate
           </Button>
         </Group>
         <Group title="Sizes">
@@ -212,6 +224,7 @@ export function FoundationsSection() {
           <StatusPill tone="danger" label="Reorder 60" />
           <StatusPill tone="accent" label="New" />
           <StatusPill tone="neutral" label="Draft" />
+          <StatusPill tone="success" label="No dot" dot={false} />
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <CountBadge>12</CountBadge>
