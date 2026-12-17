@@ -26,6 +26,34 @@ pnpm typecheck && pnpm test   # must pass before you say "done"
 6. **TypeScript strict, no `any`.** Every async view handles loading, empty, error.
 7. **Small, focused changes** with tests for logic.
 
+## UI rules
+
+The UI kit at `/ui-kit` (`pages/ui-kit`) is the reference for how the whole panel looks and behaves. Every screen follows it.
+
+1. **Reuse first.** Import from `@/shared/core-components` before writing any markup. Don't hand-build a button, field, dropdown, table, tab bar, dialog, menu, pill or chart that the kit already has.
+2. **Extend, don't fork.** If a component is close but missing something, add a prop or variant to it. No copies and no one-off look-alikes inside a page, widget or feature.
+3. **New shared component:** put it in `shared/core-components` (no business words), export it from `index.ts`, and show it on the UI kit page in the same change.
+4. **Colours come from tokens** (`bg-card`, `bg-muted`, `bg-accent`, `text-muted-foreground`, `border-input`, `bg-primary`, `bg-(--track)`), so light and dark both work. A raw hex is only for chart and status tones that already exist (`shared/lib/tone.ts`, `StatusPill`).
+5. **Same shapes everywhere:** pill buttons; 46px fields with 14px corners; cards are `Panel` (24px corners); popups use 18px corners; touch targets are at least 44px; font is Instrument Sans.
+6. **Accessible by default:** every control has a label, icon-only buttons have `aria-label`, and keyboard focus stays visible.
+
+| Need | Use |
+|---|---|
+| Button, icon button | `Button` (`variant`: `brand` main action, `surface` secondary, `soft`, `plain`, `danger`; `size`: `pill`, `pill-sm`, `pill-lg`, `round`; `loading`) |
+| Page title, card | `PageHeader`, `Panel`, `PanelHeader` |
+| Text, long text | `TextField`, `TextArea` |
+| Choices | `Select`, `MultiSelect`, `Checkbox`, `Radio`, `Switch`, `QuantityStepper`, `RangeSlider`, `UploadBox` |
+| Dates and times | `DatePicker`, `DateRangePicker`, `Calendar`, `EventCalendar`, `TimeSlots` (date maths in `shared/lib/date`) |
+| Table | `DataTable`, `Pagination` |
+| Navigation | `Tabs` (`pill` filters, `underline` pages, `side` settings), `Breadcrumb`, `Steps` |
+| Overlays | `Dialog` (confirm, short form), `Drawer` (side panel), `Menu`, `Tooltip` |
+| Messages and states | `Alert`, `ToastStack`, `ProgressBar`, `Spinner`, `SkeletonRows`, `Skeleton`, `EmptyState`, `StatusScreen`, `Accordion` |
+| Labels and people | `StatusPill`, `CountBadge`, `Avatar`, `AvatarStack` |
+| Figures and charts | `StatCard`, `BarChart`, `DonutChart`, `LineChart`, `ShareBar`, `RangeBar`, `Legend`, `MediaCard` |
+| Icons, pictures | `Icon` (add new paths in `icon.tsx`), `Illustration`, `ArtTile` |
+
+Older screens still hand-build some controls. When you change one of them, move the part you touch to the kit component.
+
 ## FSD layers
 
 | Layer | Contains | Example |

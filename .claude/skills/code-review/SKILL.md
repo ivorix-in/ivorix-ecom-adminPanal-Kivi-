@@ -13,6 +13,11 @@ Report findings grouped as **Must fix**, **Should fix**, **Nice to have**, each 
 - [ ] Admin: FSD import direction respected; no same-layer cross-slice imports; slice segments are `components/`, `hooks/`, `model/` (an `api/` segment only with real logic)
 - [ ] Web: route files thin; `server-only` on server queries; correct rendering strategy and fetch tags
 
+## UI (admin)
+- [ ] Built from `@/shared/core-components`; no hand-rolled copy of a kit component (see `CLAUDE.md` UI rules)
+- [ ] Missing behaviour added as a prop or variant on the shared component; new shared components shown on `/ui-kit`
+- [ ] Colour tokens, not raw hex; works in light and dark; controls labelled and keyboard reachable
+
 ## Correctness
 - [ ] Money as integer minor units via shared helpers
 - [ ] Price/stock read from variants; cart/order totals computed server-side

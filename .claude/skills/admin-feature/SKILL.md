@@ -5,7 +5,7 @@ description: Playbook for building anything in this admin repo (React + Vite + F
 
 # Admin feature playbook
 
-Read `CLAUDE.md` first.
+Read `CLAUDE.md` first, especially **UI rules**: build every screen from `@/shared/core-components` and match the UI kit page (`/ui-kit`). Check the kit before creating any component.
 
 ## 1. Decide the layer for each piece
 
