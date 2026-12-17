@@ -320,6 +320,40 @@ describe('BrandsPage', () => {
     expect(within(rowAt(1)).queryByText(/Studio headphones/)).not.toBeInTheDocument();
   });
 
+  it('always shows the page numbers, and asks for the page that is chosen', async () => {
+    const seen: URLSearchParams[] = [];
+    server.use(
+      http.get(`${API}/brands/summary`, () => HttpResponse.json({ data: summary })),
+      http.get(`${API}/brands`, ({ request }) => {
+        const params = new URL(request.url).searchParams;
+        seen.push(params);
+        return HttpResponse.json({
+          data: [acme],
+          meta: { page: Number(params.get('page') ?? 1), limit: 10, total: 25, totalPages: 3 },
+        });
+      }),
+    );
+    renderWithProviders(<BrandsPage />);
+    await screen.findByText('Acme Sports');
+
+    expect(screen.getByRole('button', { name: 'Page 3' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Page 2' }));
+
+    await vi.waitFor(() => {
+      expect(seen.at(-1)?.get('page')).toBe('2');
+    });
+  });
+
+  it('shows page 1 of 1 when everything fits on one page', async () => {
+    serveBrands([acme]);
+    renderWithProviders(<BrandsPage />);
+    await screen.findByText('Acme Sports');
+
+    expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  });
+
   it('opens the page of the brand from View details', async () => {
     serveBrands([delta]);
     renderWithProviders(

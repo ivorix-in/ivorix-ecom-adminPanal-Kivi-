@@ -189,9 +189,7 @@ export function BrandsPage() {
               </span>
               <div className="flex flex-wrap items-center gap-3 text-foreground">
                 <PageSizeSelect value={limit} onChange={setLimit} />
-                {meta && meta.totalPages > 1 && (
-                  <Pagination page={page} pageCount={meta.totalPages} onChange={setPage} />
-                )}
+                <Pagination page={page} pageCount={meta?.totalPages ?? 1} onChange={setPage} />
               </div>
             </div>
           </>
