@@ -109,7 +109,7 @@ export function BrandDetailsPage() {
         title={current.name}
         description={`${brandStatusMeta[current.status].label}${current.origin ? `, from ${current.origin}` : ''}.`}
       >
-        <Can permission="catalog:write">
+        <Can permission="brands:update">
           <Button
             variant="surface"
             size="pill"
@@ -120,6 +120,8 @@ export function BrandDetailsPage() {
             <Icon name="pencil" size={18} />
             Edit
           </Button>
+        </Can>
+        <Can permission="brands:publish">
           {current.status === 'LISTED' && (
             <Button
               variant="warning"
@@ -146,6 +148,8 @@ export function BrandDetailsPage() {
               List
             </Button>
           )}
+        </Can>
+        <Can permission="brands:unblock">
           {current.status === 'BLOCKED' && (
             <Button
               variant="success"
@@ -159,6 +163,8 @@ export function BrandDetailsPage() {
               Unblock
             </Button>
           )}
+        </Can>
+        <Can permission="brands:block">
           {current.status !== 'BLOCKED' && (
             <Button
               variant="surface"
@@ -172,6 +178,8 @@ export function BrandDetailsPage() {
               Block
             </Button>
           )}
+        </Can>
+        <Can permission="brands:delete">
           {/* A listed brand must be unlisted before it can be deleted. */}
           {current.status !== 'LISTED' && (
             <Button

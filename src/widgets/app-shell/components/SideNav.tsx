@@ -1,4 +1,4 @@
-import { ordersToPack } from '@/entities/order';
+import { useSession } from '@/entities/session';
 import { Icon, surface } from '@/shared/core-components';
 import { cn } from '@/shared/lib';
 import { useSidebar } from '../hooks/useSidebar';
@@ -8,31 +8,21 @@ import { NavItem, type Item } from './NavItem';
 const sections: { title: string; items: Item[] }[] = [
   {
     title: 'Overview',
-    items: [
-      { label: 'Dashboard', icon: 'home', to: '/' },
-      { label: 'Orders', icon: 'bag', badge: ordersToPack },
-    ],
+    items: [{ label: 'Dashboard', icon: 'home', to: '/' }],
   },
   {
     title: 'Catalog',
     items: [
-      { label: 'Products', icon: 'box', to: '/products' },
-      { label: 'Categories', icon: 'grid', to: '/categories' },
-      { label: 'Brands', icon: 'award', to: '/brands' },
-    ],
-  },
-  {
-    title: 'Marketing',
-    items: [
-      { label: 'Customers', icon: 'user' },
-      { label: 'Offers', icon: 'tag' },
+      { label: 'Products', icon: 'box', to: '/products', permission: 'catalog:read' },
+      { label: 'Categories', icon: 'grid', to: '/categories', permission: 'categories:read' },
+      { label: 'Brands', icon: 'award', to: '/brands', permission: 'brands:read' },
     ],
   },
   {
     title: 'System',
     items: [
-      { label: 'Reports', icon: 'report' },
-      { label: 'Settings', icon: 'settings' },
+      { label: 'Staff', icon: 'users', to: '/staff', permission: 'admin:manage' },
+      { label: 'Roles', icon: 'shield', to: '/roles', permission: 'admin:manage' },
       { label: 'UI Kit', icon: 'layers', to: '/ui-kit' },
     ],
   },
@@ -45,6 +35,15 @@ const sections: { title: string; items: Item[] }[] = [
  */
 export function SideNav({ open = false, onClose }: { open?: boolean; onClose?: () => void }) {
   const { wide, toggle } = useSidebar();
+  const { admin } = useSession();
+  const visible = sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        ({ permission }) => !permission || admin?.permissions.includes(permission),
+      ),
+    }))
+    .filter((section) => section.items.length > 0);
 
   return (
     <nav
@@ -102,7 +101,7 @@ export function SideNav({ open = false, onClose }: { open?: boolean; onClose?: (
           wide ? 'md:mt-5' : 'md:mt-0 md:items-center md:gap-2.5 md:px-0',
         )}
       >
-        {sections.map(({ title, items }) => (
+        {visible.map(({ title, items }) => (
           <div
             key={title}
             role="group"

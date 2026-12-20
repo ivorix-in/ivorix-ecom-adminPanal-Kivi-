@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState, type ChangeEvent } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import type { BrandDto } from '@/entities/brand';
+import { useCan } from '@/entities/session';
 import { ApiError } from '@/shared/api';
 import {
   Alert,
@@ -40,6 +41,8 @@ export function BrandFormDrawer({
   const create = useCreateBrand();
   const update = useUpdateBrand();
   const saving = create.isPending || update.isPending;
+  // Without it a new brand starts unlisted, which is already the default.
+  const canPublish = useCan('brands:publish');
 
   const [logo, setLogo] = useState<UploadedLogo | null>(brand?.logo ?? null);
   const [logoError, setLogoError] = useState<string>();
@@ -208,7 +211,7 @@ export function BrandFormDrawer({
             error={errors.sortOrder?.message}
             {...register('sortOrder')}
           />
-          {!isEdit && (
+          {!isEdit && canPublish && (
             <Controller
               control={control}
               name="status"

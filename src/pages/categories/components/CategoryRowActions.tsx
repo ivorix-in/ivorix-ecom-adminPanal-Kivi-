@@ -24,7 +24,7 @@ function changesFor(category: CategoryDto): Entry[] {
 
 /**
  * The three-dots menu of a table row.
- * Everyone can view a category; the changes are only for admins who may write to the catalog.
+ * Each change needs its own permission; whoever can open the list can view a category.
  */
 export function CategoryRowActions({
   category,
@@ -35,11 +35,14 @@ export function CategoryRowActions({
   busy: boolean;
   onAction: (action: RowAction, category: CategoryDto) => void;
 }) {
-  const canWrite = useCan('catalog:write');
-  const entries: Entry[] = [
-    { action: 'view', item: { label: 'View details', icon: 'info' } },
-    ...(canWrite ? changesFor(category) : []),
-  ];
+  const allowed: Record<RowAction, boolean> = {
+    view: true,
+    'add-sub': useCan('categories:create'),
+    edit: useCan('categories:update'),
+    delete: useCan('categories:delete'),
+  };
+  const view: Entry = { action: 'view', item: { label: 'View details', icon: 'info' } };
+  const entries = [view, ...changesFor(category)].filter(({ action }) => allowed[action]);
 
   return (
     <div className="flex justify-start">

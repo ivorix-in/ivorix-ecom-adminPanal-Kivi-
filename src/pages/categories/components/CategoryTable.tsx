@@ -23,7 +23,7 @@ export function CategoryTable({
   /** The Status switch of a row was flipped. */
   onToggleActive: (category: CategoryDto) => void;
 }) {
-  const canWrite = useCan('catalog:write');
+  const canPublish = useCan('categories:publish');
   const columns: Column<CategoryDto>[] = [
     {
       header: 'Category',
@@ -75,7 +75,7 @@ export function CategoryTable({
       header: 'Status',
       cell: (category) => (
         <div className="flex items-center gap-2">
-          {canWrite && (
+          {canPublish && (
             <Switch
               checked={category.isActive}
               label={`${category.name} is active`}
@@ -86,7 +86,7 @@ export function CategoryTable({
             />
           )}
           {/* With the switch, a phone shows the state by the switch alone. */}
-          <span className={canWrite ? 'max-sm:hidden' : undefined}>
+          <span className={canPublish ? 'max-sm:hidden' : undefined}>
             <CategoryStatusPill isActive={category.isActive} />
           </span>
         </div>

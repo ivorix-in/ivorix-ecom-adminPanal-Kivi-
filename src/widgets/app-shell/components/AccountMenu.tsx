@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useSession } from '@/entities/session';
 import { LogoutButton } from '@/features/logout';
 import { Icon, surface } from '@/shared/core-components';
@@ -67,9 +68,16 @@ export function AccountMenu({ wide }: { wide: boolean }) {
             <div className="truncate text-[13px] text-muted-foreground" title={admin.email}>
               {admin.email}
             </div>
-            <div className="text-[13px] text-muted-foreground">{admin.role}</div>
+            <div className="text-[13px] text-muted-foreground">{admin.roleName}</div>
           </div>
-          <div className="border-t pt-2">
+          <div className="flex flex-col items-start border-t pt-2">
+            <Link
+              to="/change-password"
+              className="flex min-h-9 items-center gap-2 px-3 text-sm font-medium hover:underline"
+            >
+              <Icon name="key" size={16} />
+              Change password
+            </Link>
             <LogoutButton />
           </div>
         </div>

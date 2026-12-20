@@ -36,6 +36,8 @@ type TextFieldProps = Omit<ComponentProps<'input'>, 'prefix'> & {
   error?: string | undefined;
   /** Icon or symbol inside the box, before the text. */
   prefix?: ReactNode;
+  /** Icon button inside the box, after the text. */
+  suffix?: ReactNode;
 };
 
 export function TextField({
@@ -43,6 +45,7 @@ export function TextField({
   hint,
   error,
   prefix,
+  suffix,
   className,
   disabled,
   ...props
@@ -70,6 +73,7 @@ export function TextField({
           className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
           {...props}
         />
+        {suffix && <span className="-mr-3 flex text-muted-foreground">{suffix}</span>}
       </div>
       <Message id={`${id}-note`} hint={hint} error={error} />
     </div>

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { onAuthLost, setAccessToken } from '@/shared/api';
+import { onAdminRefreshed, onAuthLost, setAccessToken } from '@/shared/api';
 import type { AdminDto, AuthSessionDto, SessionState } from './types';
 
 /**
@@ -47,3 +47,5 @@ export function setAdmin(admin: AdminDto): void {
 
 // The API client gives up renewing the token → show the login screen.
 onAuthLost(endSession);
+// A renewed token comes with the current profile: menus and buttons follow a changed role.
+onAdminRefreshed(setAdmin);

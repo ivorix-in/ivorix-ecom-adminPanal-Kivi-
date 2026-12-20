@@ -1,13 +1,14 @@
 import { NavLink } from 'react-router';
+import type { Permission } from '@/entities/session';
 import { Icon, type IconName } from '@/shared/core-components';
 import { cn } from '@/shared/lib';
 
 export interface Item {
   label: string;
   icon: IconName;
-  badge?: number;
-  /** Items without a route are shown but disabled until their screen exists. */
-  to?: string;
+  to: string;
+  /** Hidden from admins who lack it. */
+  permission?: Permission;
 }
 
 /**
@@ -52,26 +53,9 @@ export function NavItem({
         />
       </span>
       <span>{item.label}</span>
-      {item.badge !== undefined && (
-        <span
-          className={cn(
-            'ml-auto grid h-[21px] min-w-[21px] place-items-center rounded-full border-[1.5px] border-card bg-primary px-1 text-[11px] font-semibold text-white',
-            !wide && 'md:absolute md:top-0 md:right-3 md:ml-0',
-          )}
-        >
-          {item.badge}
-        </span>
-      )}
     </>
   );
 
-  if (!item.to) {
-    return (
-      <button type="button" disabled className={cn(itemClass, 'font-medium text-muted-foreground')}>
-        {body(false)}
-      </button>
-    );
-  }
   return (
     <NavLink
       to={item.to}

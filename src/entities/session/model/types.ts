@@ -1,7 +1,6 @@
 import type { components } from '@/shared/api';
 
 export type AdminDto = components['schemas']['AdminDto'];
-export type AdminRole = components['schemas']['AdminRole'];
 export type Permission = components['schemas']['Permission'];
 export type AuthSessionDto = components['schemas']['AuthSessionDto'];
 

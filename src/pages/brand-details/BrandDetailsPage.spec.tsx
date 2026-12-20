@@ -55,7 +55,15 @@ function signIn(permissions: Permission[]) {
     accessToken: 'token',
     tokenType: 'Bearer',
     expiresIn: 900,
-    admin: { id: 'a1', email: 'a@example.com', name: 'Asha', role: 'MANAGER', permissions },
+    admin: {
+      id: 'a1',
+      email: 'a@example.com',
+      name: 'Asha',
+      role: 'MANAGER',
+      roleName: 'Manager',
+      mustChangePassword: false,
+      permissions,
+    },
   });
 }
 
@@ -95,7 +103,15 @@ const buttonNames = () =>
 describe('BrandDetailsPage', () => {
   beforeEach(() => {
     endSession();
-    signIn(['catalog:read', 'catalog:write']);
+    signIn([
+      'brands:read',
+      'brands:create',
+      'brands:update',
+      'brands:publish',
+      'brands:block',
+      'brands:unblock',
+      'brands:delete',
+    ]);
   });
 
   it('shows the brand on its own page with every detail', async () => {
@@ -287,7 +303,7 @@ describe('BrandDetailsPage', () => {
 
   it('hides every write action from an admin who can only read', async () => {
     endSession();
-    signIn(['catalog:read']);
+    signIn(['brands:read']);
     serveBrands();
     renderPage('/brands/b2');
 

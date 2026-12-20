@@ -62,7 +62,15 @@ function signIn(permissions: Permission[]) {
     accessToken: 'token',
     tokenType: 'Bearer',
     expiresIn: 900,
-    admin: { id: 'a1', email: 'a@example.com', name: 'Asha', role: 'MANAGER', permissions },
+    admin: {
+      id: 'a1',
+      email: 'a@example.com',
+      name: 'Asha',
+      role: 'MANAGER',
+      roleName: 'Manager',
+      mustChangePassword: false,
+      permissions,
+    },
   });
 }
 
@@ -108,7 +116,15 @@ const rowAt = (index: number): HTMLElement => {
 describe('BrandsPage', () => {
   beforeEach(() => {
     endSession();
-    signIn(['catalog:read', 'catalog:write']);
+    signIn([
+      'brands:read',
+      'brands:create',
+      'brands:update',
+      'brands:publish',
+      'brands:block',
+      'brands:unblock',
+      'brands:delete',
+    ]);
   });
 
   it('lists brands with their status and shows the counts', async () => {
@@ -378,9 +394,21 @@ describe('BrandsPage', () => {
     expect(link).toHaveAttribute('href', '/brands/b4');
   });
 
+  it('offers only the changes the role allows', async () => {
+    endSession();
+    signIn(['brands:read', 'brands:publish', 'brands:block']);
+    serveBrands([acme]);
+    renderWithProviders(<BrandsPage />);
+
+    expect(await screen.findByText('Acme Sports')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Add brand/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('switch')).toBeInTheDocument();
+    expect(await menuItemsOf('Acme Sports')).toEqual(['View details', 'Block']);
+  });
+
   it('hides every write action from an admin who can only read', async () => {
     endSession();
-    signIn(['catalog:read']);
+    signIn(['brands:read']);
     serveBrands([acme, bravo, charlie]);
     renderWithProviders(<BrandsPage />);
 

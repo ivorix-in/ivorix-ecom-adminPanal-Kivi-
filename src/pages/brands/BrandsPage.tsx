@@ -36,7 +36,7 @@ const problemText = (error: Error) =>
 export function BrandsPage() {
   const { status, setStatus, page, setPage, limit, setLimit, search, brands, summary } =
     useBrandList();
-  const canWrite = useCan('catalog:write');
+  const canCreate = useCan('brands:create');
   const navigate = useNavigate();
   const actions = useBrandStatusActions();
   const { toasts, notify, dismiss } = useToasts();
@@ -125,7 +125,7 @@ export function BrandsPage() {
             : 'The brands your products belong to.'
         }
       >
-        <Can permission="catalog:write">{addButton}</Can>
+        <Can permission="brands:create">{addButton}</Can>
       </PageHeader>
 
       <Panel>
@@ -171,7 +171,7 @@ export function BrandsPage() {
                 : 'Add the first brand to start grouping your products.'
             }
           >
-            {!filtered && canWrite && addButton}
+            {!filtered && canCreate && addButton}
           </EmptyState>
         )}
 

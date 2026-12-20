@@ -3,6 +3,7 @@ import {
   Checkbox,
   Icon,
   MultiSelect,
+  PasswordField,
   QuantityStepper,
   Radio,
   RangeSlider,
@@ -40,6 +41,7 @@ export function FormsSection() {
   const [picked, setPicked] = useState(['blue', 'sand']);
   const [status, setStatus] = useState('active');
   const [note, setNote] = useState('');
+  const [password, setPassword] = useState('');
   const [checks, setChecks] = useState(['In stock only']);
   const [delivery, setDelivery] = useState('Standard delivery');
   const [switches, setSwitches] = useState(['Show in store', 'Price each variant']);
@@ -78,6 +80,13 @@ export function FormsSection() {
             placeholder="Set by the category"
             disabled
             hint="Change it in Categories"
+          />
+          <PasswordField
+            label="Temporary password"
+            autoComplete="new-password"
+            canGenerate
+            value={password}
+            onChange={setPassword}
           />
         </div>
       </Block>

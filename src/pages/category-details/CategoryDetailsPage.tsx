@@ -40,7 +40,7 @@ export function CategoryDetailsPage() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const category = useCategoryQuery(id);
-  const canWrite = useCan('catalog:write');
+  const canCreate = useCan('categories:create');
   const actions = useCategoryStatusActions();
   const { toasts, notify, dismiss } = useToasts();
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -127,7 +127,7 @@ export function CategoryDetailsPage() {
         title={current.name}
         description={parent ? `A subcategory of ${parent.name}.` : 'A top-level category.'}
       >
-        <Can permission="catalog:write">
+        <Can permission="categories:update">
           <Button
             variant="surface"
             size="pill"
@@ -138,6 +138,8 @@ export function CategoryDetailsPage() {
             <Icon name="pencil" size={18} />
             Edit
           </Button>
+        </Can>
+        <Can permission="categories:publish">
           <Button
             variant={current.isActive ? 'warning' : 'success'}
             size="pill"
@@ -147,6 +149,8 @@ export function CategoryDetailsPage() {
             <Icon name={current.isActive ? 'eyeOff' : 'eye'} size={18} />
             {current.isActive ? 'Deactivate' : 'Activate'}
           </Button>
+        </Can>
+        <Can permission="categories:create">
           {canAddSub && (
             <Button
               variant="brand"
@@ -159,6 +163,8 @@ export function CategoryDetailsPage() {
               Add subcategory
             </Button>
           )}
+        </Can>
+        <Can permission="categories:delete">
           <Button
             variant="danger"
             size="pill"
@@ -205,7 +211,7 @@ export function CategoryDetailsPage() {
                   : `This category is on the deepest level (${String(MAX_CATEGORY_DEPTH)}), so it can't have subcategories.`
               }
             >
-              {canWrite && canAddSub && (
+              {canCreate && canAddSub && (
                 <Button
                   variant="brand"
                   size="pill"

@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useState, type ChangeEvent } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useCategoryTreeQuery, type CategoryDto } from '@/entities/category';
+import { useCan } from '@/entities/session';
 import { ApiError } from '@/shared/api';
 import {
   Alert,
@@ -42,6 +43,7 @@ export function CategoryFormDrawer({
   const create = useCreateCategory();
   const update = useUpdateCategory();
   const saving = create.isPending || update.isPending;
+  const canPublish = useCan('categories:publish');
   const tree = useCategoryTreeQuery();
 
   const [image, setImage] = useState<UploadedImage | null>(category?.image ?? null);
@@ -59,7 +61,11 @@ export function CategoryFormDrawer({
     formState: { errors },
   } = useForm<CategoryFormValues>({
     resolver: zodResolver(CategoryFormSchema),
-    defaultValues: toFormValues(category, parentId),
+    defaultValues: {
+      ...toFormValues(category, parentId),
+      // Whoever may not make categories visible adds them hidden.
+      ...(!isEdit && !canPublish && { isActive: false }),
+    },
   });
 
   const parentOptions = useMemo(() => {
@@ -221,7 +227,7 @@ export function CategoryFormDrawer({
           {...register('sortOrder')}
         />
 
-        {!isEdit && (
+        {!isEdit && canPublish && (
           <div className="flex items-center justify-between gap-3.5 rounded-2xl bg-accent py-3 pr-3 pl-4">
             <div>
               <div className="font-semibold">Active</div>

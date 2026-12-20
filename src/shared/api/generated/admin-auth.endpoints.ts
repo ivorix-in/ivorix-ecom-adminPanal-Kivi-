@@ -35,3 +35,15 @@ export async function getAdminAuthMe(): Promise<
   const response = await unwrap(api.GET('/admin/auth/me'));
   return response.data;
 }
+
+/** POST /admin/auth/change-password - Change your own password */
+export async function postAdminAuthChangePassword(
+  body: NonNullable<
+    paths['/admin/auth/change-password']['post']['requestBody']
+  >['content']['application/json'],
+): Promise<
+  paths['/admin/auth/change-password']['post']['responses'][200]['content']['application/json']['data']
+> {
+  const response = await unwrap(api.POST('/admin/auth/change-password', { body }));
+  return response.data;
+}

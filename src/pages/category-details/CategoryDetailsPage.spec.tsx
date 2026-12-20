@@ -83,7 +83,15 @@ function signIn(permissions: Permission[]) {
     accessToken: 'token',
     tokenType: 'Bearer',
     expiresIn: 900,
-    admin: { id: 'a1', email: 'a@example.com', name: 'Asha', role: 'MANAGER', permissions },
+    admin: {
+      id: 'a1',
+      email: 'a@example.com',
+      name: 'Asha',
+      role: 'MANAGER',
+      roleName: 'Manager',
+      mustChangePassword: false,
+      permissions,
+    },
   });
 }
 
@@ -129,7 +137,13 @@ function renderPage(route: string) {
 describe('CategoryDetailsPage', () => {
   beforeEach(() => {
     endSession();
-    signIn(['catalog:read', 'catalog:write']);
+    signIn([
+      'categories:read',
+      'categories:create',
+      'categories:update',
+      'categories:publish',
+      'categories:delete',
+    ]);
   });
 
   it('shows the category on its own page with all its details', async () => {
@@ -393,7 +407,7 @@ describe('CategoryDetailsPage', () => {
 
   it('hides every write action from an admin who can only read', async () => {
     endSession();
-    signIn(['catalog:read']);
+    signIn(['categories:read']);
     serveCategories();
     renderPage('/categories/c4');
 

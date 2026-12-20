@@ -126,10 +126,17 @@ PAID/DELIVERED ──refund──► REFUNDED (full) / partial refund recorded
 - Webhooks: verify signature, store gateway event id, ignore duplicates (idempotent), then transition order.
 - Never mark paid from the client redirect alone — only from a verified webhook or server-side verification call.
 
-## Customers & staff
+## Customers & admins
 
 - Customers: email or phone login, addresses (default shipping/billing).
-- Staff roles: `OWNER`, `MANAGER`, `STAFF`; permissions like `catalog:read`, `catalog:write`, `inventory:adjust`, `orders:manage`, `orders:refund`, `settings:write`, `staff:manage`.
+- Admin accounts ("staff" on screen) each have one role. Permissions are `resource:action` strings (defined by the backend); every admin route checks one.
+- Brands and categories have one permission per action: `brands:` `read`, `create`, `update`, `publish` (list and unlist), `block`, `unblock`, `delete`; `categories:` `read`, `create`, `update`, `publish` (activate and deactivate), `delete`. Creating one that is already listed or active also needs `publish`. `catalog:read` and `catalog:write` are for products.
+- Built-in roles `OWNER` (everything), `MANAGER` and `STAFF` cannot be edited or deleted. Custom roles have a name (unique in any letter case, built-in names included), an optional description and at least one permission.
+- A role in use (by any account, active or not) cannot be deleted. A role edit applies on each holder's next request.
+- Nobody can grant a permission they do not hold, or change an account or role that holds one. Only an `OWNER` can create, promote to or change an `OWNER`.
+- You cannot deactivate yourself, change your own role or reset your own password. With the owner-only rule, an active owner always remains (`pnpm seed:owner` is the recovery path).
+- Accounts are deactivated, never deleted. Deactivating takes effect at once and signs the account out everywhere.
+- A new account gets a temporary password (no email invite yet). Until it is changed the account has no permissions. A password reset does the same and signs the account out. Changing your own password signs out your other devices.
 
 ## Tax (v1)
 

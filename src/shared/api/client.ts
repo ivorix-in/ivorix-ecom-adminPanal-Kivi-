@@ -1,6 +1,6 @@
 import createClient, { type Middleware } from 'openapi-fetch';
 import { env } from '@/shared/config';
-import { getAccessToken, notifyAuthLost, setAccessToken } from './token';
+import { getAccessToken, notifyAdminRefreshed, notifyAuthLost, setAccessToken } from './token';
 import type { components, paths } from './schema';
 
 type AuthSession = components['schemas']['AuthSessionDto'];
@@ -21,6 +21,7 @@ function refreshAccessToken(): Promise<boolean> {
       if (!response.ok) return false;
       const body = (await response.json()) as { data: AuthSession };
       setAccessToken(body.data.accessToken);
+      notifyAdminRefreshed(body.data.admin);
       return true;
     } catch {
       return false;

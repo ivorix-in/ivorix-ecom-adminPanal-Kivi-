@@ -48,7 +48,7 @@ export function CategoriesPage() {
     summary,
     tree,
   } = useCategoryList();
-  const canWrite = useCan('catalog:write');
+  const canCreate = useCan('categories:create');
   const navigate = useNavigate();
   const actions = useCategoryStatusActions();
   const { toasts, notify, dismiss } = useToasts();
@@ -145,7 +145,7 @@ export function CategoriesPage() {
             : 'Where your products are shown in the store.'
         }
       >
-        <Can permission="catalog:write">{addButton}</Can>
+        <Can permission="categories:create">{addButton}</Can>
       </PageHeader>
 
       <Panel>
@@ -206,7 +206,7 @@ export function CategoriesPage() {
                 : 'Add the first category to start organising your products.'
             }
           >
-            {!filtered && canWrite && addButton}
+            {!filtered && canCreate && addButton}
           </EmptyState>
         )}
 

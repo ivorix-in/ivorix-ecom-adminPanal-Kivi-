@@ -8,6 +8,7 @@ const searchHints: Record<string, string> = {
   '/products': 'Search by product name, SKU or category',
   '/categories': 'Search categories',
   '/brands': 'Search brands by name',
+  '/staff': 'Search staff by name or email',
 };
 
 /**

@@ -23,7 +23,7 @@ export function BrandTable({
   /** The Status switch of a row was flipped (a listed brand becomes unlisted, and the other way round). */
   onToggleListed: (brand: BrandDto) => void;
 }) {
-  const canWrite = useCan('catalog:write');
+  const canPublish = useCan('brands:publish');
   const columns: Column<BrandDto>[] = [
     {
       header: 'Brand',
@@ -62,7 +62,7 @@ export function BrandTable({
       header: 'Status',
       cell: (brand) => {
         // A blocked brand can't be listed: it is unblocked from the menu first.
-        const hasSwitch = canWrite && brand.status !== 'BLOCKED';
+        const hasSwitch = canPublish && brand.status !== 'BLOCKED';
         return (
           <div className="flex flex-col items-start gap-1">
             <div className="flex items-center gap-2">

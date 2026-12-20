@@ -32,6 +32,7 @@ export { LineChart } from './line-chart';
 export { MediaCard } from './media-card';
 export { Menu, type MenuItem } from './menu';
 export { PageSizeSelect, Pagination } from './pagination';
+export { PasswordField } from './password-field';
 export { QuantityStepper } from './quantity-stepper';
 export { RangeBar } from './range-bar';
 export { RangeSlider } from './range-slider';

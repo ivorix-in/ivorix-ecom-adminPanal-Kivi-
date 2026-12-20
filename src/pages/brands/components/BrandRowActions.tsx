@@ -32,7 +32,7 @@ function changesFor(brand: BrandDto): { action: RowAction; item: Omit<MenuItem, 
 
 /**
  * The three-dots menu of a table row.
- * Everyone can view a brand; the changes are only for admins who may write to the catalog.
+ * Each change needs its own permission; whoever can open the list can view a brand.
  */
 export function BrandRowActions({
   brand,
@@ -43,11 +43,15 @@ export function BrandRowActions({
   busy: boolean;
   onAction: (action: RowAction, brand: BrandDto) => void;
 }) {
-  const canWrite = useCan('catalog:write');
-  const entries: { action: RowAction; item: Omit<MenuItem, 'onSelect'> }[] = [
-    { action: 'view', item: { label: 'View details', icon: 'info' } },
-    ...(canWrite ? changesFor(brand) : []),
-  ];
+  const allowed: Record<RowAction, boolean> = {
+    view: true,
+    edit: useCan('brands:update'),
+    block: useCan('brands:block'),
+    unblock: useCan('brands:unblock'),
+    delete: useCan('brands:delete'),
+  };
+  const view = { action: 'view', item: { label: 'View details', icon: 'info' } } as const;
+  const entries = [view, ...changesFor(brand)].filter(({ action }) => allowed[action]);
 
   return (
     <div className="flex justify-start">

@@ -73,3 +73,31 @@ export async function unwrap<T>(
   if (result.error !== undefined) throw toApiError(result.error, result.response);
   return result.data as T;
 }
+
+/** What to tell the person when a call failed. */
+export const problemText = (error: Error): string =>
+  error instanceof ApiError ? error.message : 'Something went wrong. Please try again.';
+
+/**
+ * Puts the API's field problems on the matching form fields. Returns the message to show above
+ * the form (a problem that fits no field, for example a stale version), or undefined.
+ */
+export function applyFieldErrors<Field extends string>(
+  failure: Error,
+  fields: readonly Field[],
+  setError: (field: Field, error: { message: string }) => void,
+): string | undefined {
+  if (!(failure instanceof ApiError)) return problemText(failure);
+  let placed = false;
+  const other: string[] = [];
+  for (const detail of failure.details) {
+    const path = detail.path.replace(/^body\./, '');
+    const field = fields.find((name) => name === path || path.startsWith(`${name}.`));
+    if (field) {
+      setError(field, { message: detail.message });
+      placed = true;
+    } else other.push(detail.message);
+  }
+  if (placed && other.length === 0) return undefined;
+  return other[0] ?? failure.message;
+}

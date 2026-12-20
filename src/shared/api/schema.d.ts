@@ -460,6 +460,1280 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change your own password
+         * @description Signs out every other device and returns a new session. A wrong current password is a 400 on `currentPassword`. Required before anything else while `mustChangePassword` is true.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ChangePasswordInput"];
+                };
+            };
+            responses: {
+                /** @description Changed, with a new access token and refresh cookie */
+                200: {
+                    headers: {
+                        /** @description Refresh token as an httpOnly, SameSite=Strict cookie named admin_refresh, path /api/v1/admin/auth */
+                        "Set-Cookie"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AuthSessionDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List roles
+         * @description Built-in roles first, then custom roles by name. Not paginated: a shop has a handful. Needs `admin:manage`.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Every role */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["RoleDto"][];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Create a custom role
+         * @description You can only grant permissions you hold yourself (403). 409 when the name is taken, including a built-in name. Needs `admin:manage`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CreateRoleInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["RoleDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/roles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a role */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The role */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["RoleDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Delete a custom role
+         * @description Refused (422) for a built-in role, or while any account has the role. Needs `admin:manage`.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Business rule violated */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Edit a custom role
+         * @description Applies to everyone with the role on their next request. Built-in roles are refused (422). Send `If-Match: <version>` to refuse the change when someone else edited the role first (409). Needs `admin:manage`.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description The `version` you loaded */
+                    "If-Match"?: string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateRoleInput"];
+                };
+            };
+            responses: {
+                /** @description Updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["RoleDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Business rule violated */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/admin/admins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List staff accounts
+         * @description One page, sorted by name unless `sort` says otherwise. `q` matches part of the name or email. Needs `admin:manage`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    limit?: number;
+                    sort?: "name" | "-name" | "createdAt" | "-createdAt" | "lastLoginAt" | "-lastLoginAt";
+                    role?: string;
+                    status?: "active" | "inactive";
+                    /** @description Part of the name or email, any letter case */
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of accounts */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"][];
+                            meta: components["schemas"]["PaginationMeta"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Create a staff account
+         * @description The password is temporary: the account has no permissions until its owner changes it. The role cannot hold more than you do, and only an owner can create an owner (403). 409 when the email is taken. Needs `admin:manage`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CreateAdminAccountInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/admins/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a staff account */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The account */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit a staff account
+         * @description Name, email and role. You cannot change your own role (422). Send `If-Match: <version>` to refuse the change when someone else edited it first (409). Needs `admin:manage`.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description The `version` you loaded */
+                    "If-Match"?: string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAdminAccountInput"];
+                };
+            };
+            responses: {
+                /** @description Updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Business rule violated */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/admin/admins/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Activate an account
+         * @description Lets a deactivated account sign in again. Needs `admin:manage`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The account after the change */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Business rule violated */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/admins/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deactivate an account
+         * @description Signs it out everywhere at once. Deactivating yourself is refused (422). Needs `admin:manage`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The account after the change */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Business rule violated */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/admins/{id}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set a temporary password
+         * @description Signs the account out everywhere; the password must be changed at the next login. Not for your own account (422). Needs `admin:manage`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ResetPasswordInput"];
+                };
+            };
+            responses: {
+                /** @description The account after the change */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminAccountDto"];
+                        };
+                    };
+                };
+                /** @description Validation error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not authenticated */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Missing permission */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Business rule violated */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unexpected error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/brands": {
         parameters: {
             query?: never;
@@ -469,7 +1743,7 @@ export interface paths {
         };
         /**
          * List brands
-         * @description Sorted by name unless `sort` says otherwise, one page at a time. `q` matches part of the name. Deleted brands are never listed. Needs `catalog:read`.
+         * @description Sorted by name unless `sort` says otherwise, one page at a time. `q` matches part of the name. Deleted brands are never listed. Needs `brands:read`.
          */
         get: {
             parameters: {
@@ -551,7 +1825,7 @@ export interface paths {
         put?: never;
         /**
          * Create a brand
-         * @description The slug is made from the name when left out. A new brand starts UNLISTED unless `status` is LISTED. The logo is the `key` returned by `POST /admin/media/images`. 409 when the name or slug is taken (see `details`). Needs `catalog:write`.
+         * @description The slug is made from the name when left out. A new brand starts UNLISTED unless `status` is LISTED. The logo is the `key` returned by `POST /admin/media/images`. 409 when the name or slug is taken (see `details`). Needs `brands:create`, and `brands:publish` to create it LISTED.
          */
         post: {
             parameters: {
@@ -648,7 +1922,7 @@ export interface paths {
         };
         /**
          * Count brands by status
-         * @description Totals for the filter tabs. Needs `catalog:read`.
+         * @description Totals for the filter tabs. Needs `brands:read`.
          */
         get: {
             parameters: {
@@ -815,7 +2089,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a brand
-         * @description Soft delete: the name and slug become free again. A LISTED brand must be unlisted first (422). Needs `catalog:write`.
+         * @description Soft delete: the name and slug become free again. A LISTED brand must be unlisted first (422). Needs `brands:delete`.
          */
         delete: {
             parameters: {
@@ -904,7 +2178,7 @@ export interface paths {
         head?: never;
         /**
          * Edit a brand
-         * @description Send only the fields to change; `null` clears an optional field. Status has its own action endpoints. Send `If-Match: <version>` to refuse the change when someone else edited the brand first (409). Needs `catalog:write`.
+         * @description Send only the fields to change; `null` clears an optional field. Status has its own action endpoints. Send `If-Match: <version>` to refuse the change when someone else edited the brand first (409). Needs `brands:update`.
          */
         patch: {
             parameters: {
@@ -1013,7 +2287,7 @@ export interface paths {
         put?: never;
         /**
          * List a brand
-         * @description UNLISTED → LISTED. A BLOCKED brand must be unblocked first (422). Repeating it when the brand is already in that state changes nothing. Needs `catalog:write`.
+         * @description UNLISTED → LISTED. A BLOCKED brand must be unblocked first (422). Repeating it when the brand is already in that state changes nothing. Needs `brands:publish`.
          */
         post: {
             parameters: {
@@ -1119,7 +2393,7 @@ export interface paths {
         put?: never;
         /**
          * Unlist a brand
-         * @description LISTED → UNLISTED. A BLOCKED brand is refused (422). Repeating it when the brand is already in that state changes nothing. Needs `catalog:write`.
+         * @description LISTED → UNLISTED. A BLOCKED brand is refused (422). Repeating it when the brand is already in that state changes nothing. Needs `brands:publish`.
          */
         post: {
             parameters: {
@@ -1225,7 +2499,7 @@ export interface paths {
         put?: never;
         /**
          * Block a brand
-         * @description LISTED or UNLISTED → BLOCKED, with a required reason. The brand is hidden and cannot be listed until unblocked. Repeating it when the brand is already in that state changes nothing. Needs `catalog:write`.
+         * @description LISTED or UNLISTED → BLOCKED, with a required reason. The brand is hidden and cannot be listed until unblocked. Repeating it when the brand is already in that state changes nothing. Needs `brands:block`.
          */
         post: {
             parameters: {
@@ -1335,7 +2609,7 @@ export interface paths {
         put?: never;
         /**
          * Unblock a brand
-         * @description BLOCKED → UNLISTED. List it again as a separate step. Repeating it when the brand is already in that state changes nothing. Needs `catalog:write`.
+         * @description BLOCKED → UNLISTED. List it again as a separate step. Repeating it when the brand is already in that state changes nothing. Needs `brands:unblock`.
          */
         post: {
             parameters: {
@@ -1439,7 +2713,7 @@ export interface paths {
         };
         /**
          * List categories
-         * @description Sorted by name unless `sort` says otherwise, one page at a time. `q` matches part of the name; `parentId` narrows to the direct subcategories of one category (or `root` for the top level). Deleted categories are never listed. Needs `catalog:read`.
+         * @description Sorted by name unless `sort` says otherwise, one page at a time. `q` matches part of the name; `parentId` narrows to the direct subcategories of one category (or `root` for the top level). Deleted categories are never listed. Needs `categories:read`.
          */
         get: {
             parameters: {
@@ -1521,7 +2795,7 @@ export interface paths {
         put?: never;
         /**
          * Create a category
-         * @description The slug is made from the name when left out. Give `parentId` to create a subcategory (at most 3 levels). The image is the `key` returned by `POST /admin/media/images` with folder `categories`. 409 when the slug is taken, or the name is taken under the same parent (see `details`). Needs `catalog:write`.
+         * @description The slug is made from the name when left out. Give `parentId` to create a subcategory (at most 3 levels). The image is the `key` returned by `POST /admin/media/images` with folder `categories`. 409 when the slug is taken, or the name is taken under the same parent (see `details`). Needs `categories:create`, and `categories:publish` to create it active.
          */
         post: {
             parameters: {
@@ -1618,7 +2892,7 @@ export interface paths {
         };
         /**
          * Count categories by state
-         * @description Totals for the filter tabs. Needs `catalog:read`.
+         * @description Totals for the filter tabs. Needs `categories:read`.
          */
         get: {
             parameters: {
@@ -1704,7 +2978,7 @@ export interface paths {
         };
         /**
          * The whole category tree
-         * @description Every category in tree order (parents before their children), each with its depth and full path. Meant for pickers such as "parent category". Needs `catalog:read`.
+         * @description Every category in tree order (parents before their children), each with its depth and full path. Meant for pickers such as "parent category". Needs `categories:read`.
          */
         get: {
             parameters: {
@@ -1871,7 +3145,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a category
-         * @description Soft delete: the category and all its subcategories are marked as deleted (nothing is erased) and their names and slugs become free again. Needs `catalog:write`.
+         * @description Soft delete: the category and all its subcategories are marked as deleted (nothing is erased) and their names and slugs become free again. Needs `categories:delete`.
          */
         delete: {
             parameters: {
@@ -1951,7 +3225,7 @@ export interface paths {
         head?: never;
         /**
          * Edit or move a category
-         * @description Send only the fields to change; `null` clears an optional field. `parentId` moves the category with all its subcategories (`null` = top level); moving into itself or its own subcategories is refused (422). Whether it is shown has its own action endpoints. Send `If-Match: <version>` to refuse the change when someone else edited the category first (409). Needs `catalog:write`.
+         * @description Send only the fields to change; `null` clears an optional field. `parentId` moves the category with all its subcategories (`null` = top level); moving into itself or its own subcategories is refused (422). Whether it is shown has its own action endpoints. Send `If-Match: <version>` to refuse the change when someone else edited the category first (409). Needs `categories:update`.
          */
         patch: {
             parameters: {
@@ -2069,7 +3343,7 @@ export interface paths {
         put?: never;
         /**
          * Activate a category
-         * @description The shop may show the category. Repeating it when the category is already in that state changes nothing. Needs `catalog:write`.
+         * @description The shop may show the category. Repeating it when the category is already in that state changes nothing. Needs `categories:publish`.
          */
         post: {
             parameters: {
@@ -2166,7 +3440,7 @@ export interface paths {
         put?: never;
         /**
          * Deactivate a category
-         * @description Hides the category from the shop, and with it everything under it. Repeating it when the category is already in that state changes nothing. Needs `catalog:write`.
+         * @description Hides the category from the shop, and with it everything under it. Repeating it when the category is already in that state changes nothing. Needs `categories:publish`.
          */
         post: {
             parameters: {
@@ -2263,7 +3537,7 @@ export interface paths {
         put?: never;
         /**
          * Upload an image
-         * @description Multipart form with the image in `file` and the target `folder`. PNG, JPEG or WebP, up to 2 MB; the type is checked from the file content. Use the returned `key` where an image is expected (for example a brand logo). Needs `catalog:write`.
+         * @description Multipart form with the image in `file` and the target `folder`. PNG, JPEG or WebP, up to 2 MB; the type is checked from the file content. Use the returned `key` where an image is expected (for example a brand logo). Needs the create or update permission of the folder's owner (`brands:*` or `categories:*`).
          */
         post: {
             parameters: {
@@ -2424,19 +3698,105 @@ export interface components {
             /** Format: email */
             email: string;
             name: string;
-            role: components["schemas"]["AdminRole"];
+            /** @description OWNER, MANAGER or STAFF for a built-in role, otherwise the custom role id */
+            role: string;
+            roleName: string;
+            /** @description Empty while mustChangePassword is true */
             permissions: components["schemas"]["Permission"][];
+            mustChangePassword: boolean;
         };
         /** @enum {string} */
-        AdminRole: "OWNER" | "MANAGER" | "STAFF";
-        /** @enum {string} */
-        Permission: "catalog:read" | "catalog:write" | "inventory:read" | "inventory:adjust" | "orders:read" | "orders:manage" | "orders:refund" | "settings:read" | "settings:write" | "admin:manage";
+        Permission: "catalog:read" | "catalog:write" | "brands:read" | "brands:create" | "brands:update" | "brands:publish" | "brands:block" | "brands:unblock" | "brands:delete" | "categories:read" | "categories:create" | "categories:update" | "categories:publish" | "categories:delete" | "inventory:read" | "inventory:adjust" | "orders:read" | "orders:manage" | "orders:refund" | "settings:read" | "settings:write" | "admin:manage";
         LoginInput: {
             /**
              * Format: email
              * @example owner@example.com
              */
             email: string;
+            password: string;
+        };
+        ChangePasswordInput: {
+            currentPassword: string;
+            newPassword: string;
+        };
+        RoleDto: {
+            /** @description OWNER, MANAGER or STAFF for a built-in role, otherwise the custom role id */
+            id: string;
+            name: string;
+            description: string | null;
+            permissions: components["schemas"]["Permission"][];
+            /** @description Built-in roles cannot be edited or deleted */
+            isSystem: boolean;
+            /** @description Accounts with this role, active or not */
+            staffCount: number;
+            /** @description Send it as If-Match when editing to detect conflicts. */
+            version: number;
+        };
+        CreateRoleInput: {
+            /** @example Packer */
+            name: string;
+            description?: string;
+            permissions: components["schemas"]["Permission"][];
+        };
+        UpdateRoleInput: {
+            /** @example Packer */
+            name?: string;
+            description?: string | null;
+            permissions?: components["schemas"]["Permission"][];
+        };
+        AdminAccountDto: {
+            id: string;
+            /** Format: email */
+            email: string;
+            name: string;
+            role: string;
+            roleName: string;
+            isActive: boolean;
+            mustChangePassword: boolean;
+            /** Format: date-time */
+            lastLoginAt: string | null;
+            /** @description Send it as If-Match when editing to detect conflicts. */
+            version: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PaginationMeta: {
+            page: number;
+            limit: number;
+            total: number;
+            totalPages: number;
+        };
+        CreateAdminAccountInput: {
+            name: string;
+            /**
+             * Format: email
+             * @example ravi@example.com
+             */
+            email: string;
+            /**
+             * @description A role id from GET /admin/roles
+             * @example STAFF
+             */
+            role: string;
+            /** @description Temporary password. It must be changed at the first login. */
+            password: string;
+        };
+        UpdateAdminAccountInput: {
+            name?: string;
+            /**
+             * Format: email
+             * @example ravi@example.com
+             */
+            email?: string;
+            /**
+             * @description A role id from GET /admin/roles
+             * @example STAFF
+             */
+            role?: string;
+        };
+        ResetPasswordInput: {
             password: string;
         };
         BrandDto: {
@@ -2469,12 +3829,6 @@ export interface components {
          * @enum {string}
          */
         BrandStatus: "LISTED" | "UNLISTED" | "BLOCKED";
-        PaginationMeta: {
-            page: number;
-            limit: number;
-            total: number;
-            totalPages: number;
-        };
         BrandSummaryDto: {
             total: number;
             listed: number;

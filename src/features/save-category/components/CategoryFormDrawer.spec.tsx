@@ -2,8 +2,9 @@ import { File as NodeFile } from 'node:buffer';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CategoryDto, CategoryNodeDto } from '@/entities/category';
+import { endSession, startSession, type Permission } from '@/entities/session';
 import { renderWithProviders, server } from '@/shared/test';
 import { CategoryFormDrawer } from './CategoryFormDrawer';
 
@@ -42,6 +43,28 @@ const tree = [
   node('c2', 'Footwear › Running', 'c1', 2),
   node('c4', 'Bags', null, 1),
 ];
+
+function signIn(permissions: Permission[]) {
+  endSession();
+  startSession({
+    accessToken: 'token',
+    tokenType: 'Bearer',
+    expiresIn: 900,
+    admin: {
+      id: 'a1',
+      email: 'a@example.com',
+      name: 'Asha',
+      role: 'MANAGER',
+      roleName: 'Manager',
+      mustChangePassword: false,
+      permissions,
+    },
+  });
+}
+
+beforeEach(() => {
+  signIn(['categories:read', 'categories:create', 'categories:publish']);
+});
 
 function serveTree() {
   server.use(http.get(`${API}/categories/tree`, () => HttpResponse.json({ data: tree })));
@@ -149,6 +172,26 @@ describe('CategoryFormDrawer: add', () => {
       expect(onSaved).toHaveBeenCalled();
     });
     expect(body).toMatchObject({ name: 'Running', parentId: 'c1', isActive: false });
+  });
+
+  it('adds it hidden for someone who may not activate categories', async () => {
+    signIn(['categories:read', 'categories:create']);
+    let body: unknown;
+    server.use(
+      http.post(`${API}/categories`, async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({ data: saved }, { status: 201 });
+      }),
+    );
+    renderDrawer();
+
+    expect(screen.queryByRole('switch', { name: 'Active' })).not.toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Category name'), 'Footwear');
+    await userEvent.click(screen.getByRole('button', { name: 'Add category' }));
+
+    await vi.waitFor(() => {
+      expect(body).toMatchObject({ isActive: false });
+    });
   });
 
   it('starts under the given parent when adding a subcategory', async () => {
