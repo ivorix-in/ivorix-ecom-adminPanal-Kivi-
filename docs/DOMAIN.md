@@ -90,6 +90,15 @@ Admins configure these once; products are built from them. Setup order: Attribut
 | Cart quantity | integer | decimal with `minQty` and `step` |
 | Stock unit | pieces | grams/ml |
 
+## Promotions (offers)
+
+- An offer has a name, optional description, percentage (`PERCENTAGE`, greater than 0 and at most 100) or fixed minor-unit amount (`FIXED_AMOUNT`), scope (`ALL`, `CATEGORIES`, `BRANDS`), `startsAt`, `endsAt`, `isEnabled` and `version`.
+- Store dates in UTC. The start time is inclusive and the end time exclusive. A new offer is disabled. Effective status is `INACTIVE` when disabled, `SCHEDULED` before the start, `ACTIVE` during the schedule, and `EXPIRED` on or after the end if enabled. Time alone does not bump the version.
+- Scope IDs refer to live catalog records and must be unique within an offer. Check references on creation, scope changes and activation. Product/variant scopes depend on the product catalog.
+- Enable and disable through action endpoints. Enabling an already-enabled offer is safe to repeat. A disabled offer with an elapsed end date must be rescheduled before enabling. A current or scheduled offer must be disabled before soft deletion.
+- Offers are mutable and use `If-Match: <version>` for edits. A superseded version is refused with 409. Role permissions are `offers:read`, `offers:create`, `offers:update`, `offers:publish` and `offers:delete`. Owners and managers have all five permissions. Staff have read access. Custom roles can be granted the relevant permissions. A delegated staff manager needs `offers:read` to manage the built-in staff role under the existing permission-grant rules.
+- Applying offer discounts to resolved variant prices, choosing between overlapping offers, and snapshotting discounts on order lines are responsibilities of the future pricing and checkout integration.
+
 ## Inventory
 
 - Per variant: `onHand`, `reserved`; `available = onHand − reserved`.

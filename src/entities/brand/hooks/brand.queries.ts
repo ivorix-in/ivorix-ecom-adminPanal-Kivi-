@@ -32,3 +32,19 @@ export function useBrandQuery(id: string) {
 export function useBrandSummaryQuery() {
   return useQuery({ queryKey: brandKeys.summary(), queryFn: getAdminBrandsSummary });
 }
+
+/** The complete brand list for a picker, fetched in pages of the API's maximum size. */
+export function useBrandOptionsQuery() {
+  return useQuery({
+    queryKey: [...brandKeys.lists(), 'options'] as const,
+    queryFn: async () => {
+      const first = await getAdminBrands({ query: { page: 1, limit: 100, sort: 'name' } });
+      const pages = await Promise.all(
+        Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, index) =>
+          getAdminBrands({ query: { page: index + 2, limit: 100, sort: 'name' } }),
+        ),
+      );
+      return [first, ...pages].flatMap((page) => page.data);
+    },
+  });
+}

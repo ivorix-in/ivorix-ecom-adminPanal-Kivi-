@@ -4,5 +4,6 @@ export * from './admins.endpoints';
 export * from './brands.endpoints';
 export * from './categories.endpoints';
 export * from './media.endpoints';
+export * from './offers.endpoints';
 export * from './roles.endpoints';
 export * from './system.endpoints';
