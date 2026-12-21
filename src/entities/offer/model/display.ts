@@ -1,13 +1,11 @@
+import { formatMoney } from '@/shared/lib';
 import type { OfferDiscount, OfferScope } from './types';
 
 const dateTime = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
 export function formatOfferDiscount(discount: OfferDiscount): string {
   if (discount.type === 'PERCENTAGE') return `${discount.percent}%`;
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: discount.value.currency,
-  }).format(discount.value.amount / 100);
+  return formatMoney(discount.value);
 }
 
 export function formatOfferScope(scope: OfferScope): string {

@@ -17,6 +17,16 @@ export function toIso(date: Date): string {
   return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** Value for a datetime-local input, preserving any saved seconds and milliseconds. */
+export function toLocalDateTime(date: Date): string {
+  const minutes = `${toIso(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  const seconds = date.getSeconds();
+  const millis = date.getMilliseconds();
+  if (millis)
+    return `${minutes}:${pad(seconds)}.${String(millis).padStart(3, '0').replace(/0+$/, '')}`;
+  return seconds ? `${minutes}:${pad(seconds)}` : minutes;
+}
+
 export function fromIso(iso: string): Date {
   const [year = 0, month = 1, day = 1] = iso.split('-').map(Number);
   return new Date(year, month - 1, day);

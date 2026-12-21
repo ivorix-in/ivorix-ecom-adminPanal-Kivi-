@@ -1,0 +1,1 @@
+export { CouponDetailsPage } from './CouponDetailsPage';

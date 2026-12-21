@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { OfferDto } from '@/entities/offer';
-import { OfferFormSchema, parseMinorUnits } from './schema';
+import { parseMinorUnits } from '@/shared/lib';
+import { OfferFormSchema } from './schema';
 import { toCreateBody, toFormValues, toUpdateBody } from './toBody';
 
 const offer: OfferDto = {

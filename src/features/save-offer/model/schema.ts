@@ -1,12 +1,5 @@
 import { z } from 'zod';
-
-/** Converts a positive amount in major units into integer minor units without floating-point rounding. */
-export function parseMinorUnits(value: string): number | undefined {
-  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return undefined;
-  const [whole = '', fraction = ''] = value.split('.');
-  const amount = Number(`${whole}${fraction.padEnd(2, '0')}`);
-  return Number.isSafeInteger(amount) && amount > 0 ? amount : undefined;
-}
+import { parseMinorUnits } from '@/shared/lib';
 
 const localTime = z
   .string()

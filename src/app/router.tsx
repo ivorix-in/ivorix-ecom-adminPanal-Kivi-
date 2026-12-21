@@ -56,6 +56,18 @@ const screens: RouteObject[] = [
       lazy: async () => ({ Component: (await import('@/pages/offer-details')).OfferDetailsPage }),
     },
   ]),
+  needs('coupons:read', [
+    {
+      path: 'coupons',
+      lazy: async () => ({ Component: (await import('@/pages/coupons')).CouponsPage }),
+    },
+    {
+      path: 'coupons/:id',
+      lazy: async () => ({
+        Component: (await import('@/pages/coupon-details')).CouponDetailsPage,
+      }),
+    },
+  ]),
   needs('admin:manage', [
     {
       path: 'staff',
