@@ -3,6 +3,7 @@ export { BrandStatusPill } from './components/BrandStatusPill';
 export { invalidateBrands } from './hooks/brand.cache';
 export {
   brandKeys,
+  useBrandOptionsQuery,
   useBrandQuery,
   useBrandsQuery,
   useBrandSummaryQuery,
