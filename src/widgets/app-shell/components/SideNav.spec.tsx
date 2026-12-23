@@ -46,8 +46,15 @@ describe('SideNav', () => {
 
     expect(screen.getByRole('link', { name: 'Brands' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Categories' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Coupons' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Staff' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Roles' })).not.toBeInTheDocument();
+  });
+
+  it('shows Coupons to admins with coupon read permission', () => {
+    signIn(['coupons:read']);
+    renderWithProviders(<SideNav />);
+    expect(screen.getByRole('link', { name: 'Coupons' })).toHaveAttribute('href', '/coupons');
   });
 
   it('lists Staff and Roles for someone who manages them', () => {

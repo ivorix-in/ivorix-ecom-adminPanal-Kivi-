@@ -17,6 +17,7 @@ const sections: { title: string; items: Item[] }[] = [
       { label: 'Categories', icon: 'grid', to: '/categories', permission: 'categories:read' },
       { label: 'Brands', icon: 'award', to: '/brands', permission: 'brands:read' },
       { label: 'Offers', icon: 'tag', to: '/offers', permission: 'offers:read' },
+      { label: 'Coupons', icon: 'tag', to: '/coupons', permission: 'coupons:read' },
     ],
   },
   {

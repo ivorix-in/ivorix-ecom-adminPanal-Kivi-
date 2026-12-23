@@ -9,6 +9,7 @@ const searchHints: Record<string, string> = {
   '/categories': 'Search categories',
   '/brands': 'Search brands by name',
   '/offers': 'Search offers by name',
+  '/coupons': 'Search coupons by name or code',
   '/staff': 'Search staff by name or email',
 };
 
